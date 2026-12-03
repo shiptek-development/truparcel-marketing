@@ -39,11 +39,16 @@ _Started 2026-12-02._
       leads are distinguishable (the Worker already sends it).
 
 ### Lead tracking in PigeonAI
-- [ ] Add a `site` field (`shiprx` | `truparcel`, default `shiprx`) to PigeonAI website-intake
-      (contact submissions, calculator sessions, 404s, link hits) and careers applications; show it
-      in the Website section and weekly digest.
-- [ ] Send `site` from both marketing sites (ShipRx worker + this one), including the careers form
-      that posts straight to PigeonAI.
+- [x] PigeonAI: `site` field on website-intake records + careers applications, `site=` filters,
+      per-site rollups and digest (shiptek-pigeonai `feat/website-site-marker`).
+- [x] This site: contact + 404 intake ported from ShipRx, stamped `site: truparcel`; careers form
+      sends `site=truparcel`; form ids renamed `truparcel-*`.
+- [ ] Merge + deploy the PigeonAI change **before** TruParcel goes live (older PigeonAI files
+      TruParcel records as ShipRx).
+- [ ] Set Worker secret `PIGEONAI_INTAKE_SECRET` (same value as the ShipRx Worker).
+- [ ] PigeonAI UI: add a Site column/filter in the Website section and Career Manager (API supports
+      `site=` already).
+- [ ] ShipRx site needs no change (blank `site` defaults to `shiprx`); optionally send it explicitly.
 
 ### Content & design (Todd's direction: light, results/ROI-driven, truthful, less technical)
 - [ ] Homepage rewrite first: lead with the savings result, then the two core services with equal

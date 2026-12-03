@@ -10,7 +10,7 @@ interface CareersFormProps {
   formId?: string;
 }
 
-export default function CareersForm({ formId = 'shiprx-careers-talent' }: CareersFormProps) {
+export default function CareersForm({ formId = 'truparcel-careers-talent' }: CareersFormProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [fileName, setFileName] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -44,6 +44,8 @@ export default function CareersForm({ formId = 'shiprx-careers-talent' }: Career
 
     const referral = formatAttribution(getAttribution());
     if (referral) formData.set('referral', referral);
+    // Tells PigeonAI's Career Manager the applicant came from the TruParcel site.
+    formData.set('site', 'truparcel');
 
     try {
       const res = await fetch(CAREERS_ENDPOINT, {

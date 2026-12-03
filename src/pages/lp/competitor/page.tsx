@@ -302,7 +302,7 @@ export default function CompetitorLandingPage() {
             </div>
 
             <div className="bg-white border border-gray-100 rounded-xl p-6 sm:p-10" style={{ boxShadow: '0 2px 24px rgba(0,0,0,0.06)' }}>
-              <ContactForm formId="shiprx-lp-competitor" />
+              <ContactForm formId="truparcel-lp-competitor" />
             </div>
 
             {/* Phone number under form */}

@@ -7,7 +7,7 @@ interface ContactFormProps {
   formId?: string;
 }
 
-export default function ContactForm({ formId = 'shiprx-contact' }: ContactFormProps) {
+export default function ContactForm({ formId = 'truparcel-contact' }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [charCount, setCharCount] = useState(0);
 
@@ -20,6 +20,9 @@ export default function ContactForm({ formId = 'shiprx-contact' }: ContactFormPr
     const payload: Record<string, string> = Object.fromEntries(formData.entries()) as Record<string, string>;
     const referral = formatAttribution(getAttribution());
     if (referral) payload.referral = referral;
+    // Lets PigeonAI (Website → Contact submissions) show which form/page the lead came from.
+    payload.form_id = formId;
+    payload.page_path = window.location.pathname;
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',

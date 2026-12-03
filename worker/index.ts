@@ -129,12 +129,12 @@ function buildSchemaGraph(pageSchema: Record<string, unknown> | Record<string, u
 }
 
 export default {
-  async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     // Route API requests to handlers
     if (url.pathname === '/api/notify-404' && request.method === 'POST') {
-      return addSecurityHeaders(await handleNotify404(request, env));
+      return addSecurityHeaders(await handleNotify404(request, env, ctx));
     }
 
     if (url.pathname === '/api/contact' && request.method === 'POST') {

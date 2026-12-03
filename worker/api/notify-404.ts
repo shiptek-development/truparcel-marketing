@@ -1,4 +1,5 @@
-import type { Env } from '../types';
+import type { Env, ExecutionContext } from '../types';
+import { countryOf, forwardToPigeonAI } from './pigeonai';
 
 interface RequestBody {
   requestedUrl: string;
@@ -6,23 +7,7 @@ interface RequestBody {
   userAgent: string;
 }
 
-async function postmarkRequest(token: string, path: string, body: object): Promise<void> {
-  const res = await fetch(`https://api.postmarkapp.com${path}`, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      'X-Postmark-Server-Token': token,
-    },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Postmark ${res.status}: ${text}`);
-  }
-}
-
-function isBot(userAgent: string): boolean {
+export function isBot(userAgent: string): boolean {
   if (!userAgent) return false;
   const lowerUA = userAgent.toLowerCase();
 
@@ -53,7 +38,13 @@ function isBot(userAgent: string): boolean {
   return botPatterns.some((pattern) => lowerUA.includes(pattern));
 }
 
-export async function handleNotify404(request: Request, env: Env): Promise<Response> {
+/**
+ * Records a 404 page view in PigeonAI's website-intake module — every hit, bots included
+ * (flagged `bot`). No email is sent per hit any more: PigeonAI emails a weekly digest of all
+ * 404s instead (Fridays, see the website-intake module README). Storage runs via
+ * `ctx.waitUntil` when a context is available so it never slows the response.
+ */
+export async function handleNotify404(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   try {
     let body: RequestBody;
     try {
@@ -63,33 +54,21 @@ export async function handleNotify404(request: Request, env: Env): Promise<Respo
     }
 
     const { requestedUrl, referrer, userAgent } = body;
+    const bot = isBot(userAgent);
 
-    // Filter out bots to avoid noise in 404 notifications
-    if (isBot(userAgent)) {
-      return Response.json({ ok: true, ignored: true });
-    }
-
-    const { POSTMARK_SERVER_TOKEN: token } = env;
-
-    if (!token) {
-      return Response.json({ error: 'Email service not configured' }, { status: 500 });
-    }
-
-    const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
-
-    await postmarkRequest(token, '/email/withTemplate', {
-      From: 'jtello@shiprx.com',
-      To: 'jtello@shiprx.com',
-      TemplateAlias: 'code-your-own',
-      TemplateModel: {
-        requestedUrl,
-        timestamp,
-        referrer: referrer || 'Direct / Unknown',
-        userAgent,
-      },
+    const pending = forwardToPigeonAI(env, '/404s', {
+      requestedUrl,
+      referrer: referrer || undefined,
+      userAgent,
+      bot,
+      country: countryOf(request),
+      emailed: false,
     });
+    // With a context, storage finishes after the response (waitUntil); without one (tests), inline.
+    if (ctx) ctx.waitUntil(pending);
+    else await pending;
 
-    return Response.json({ ok: true });
+    return Response.json(bot ? { ok: true, bot: true } : { ok: true });
   } catch (err) {
     return Response.json({ error: `Unhandled error: ${err}` }, { status: 500 });
   }

@@ -192,8 +192,8 @@ describe('handleContact — Postmark request shape', () => {
       annualShippingSpend: '$1M – $5M',
       message: 'We ship a lot.',
       referral: 'Source: google / cpc\nLanding page: /services/refund-auditing',
-      submittedAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/),
       siteBrand: 'TruParcel',
+      submittedAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/),
     });
   });
 
@@ -267,5 +267,47 @@ describe('handleContact — error handling', () => {
     expect(res.status).toBe(500);
     const json = (await res.json()) as { error: string };
     expect(json.error).toMatch(/Postmark 422/);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────────────
+// PigeonAI storage (Website → Contact submissions)
+// ───────────────────────────────────────────────────────────────────────────
+
+describe('handleContact — PigeonAI storage', () => {
+  const withSecret = () => makeEnv({ PIGEONAI_INTAKE_SECRET: 'sek' });
+  const isIntake = (c: PostmarkCall) => c.url.includes('/api/public/website-intake/contact-submissions');
+
+  it('stores the submission with form id, page and email status', async () => {
+    const { calls } = stubFetch();
+    const res = await handleContact(
+      postJson({ ...VALID_BODY, form_id: 'truparcel-lp-parcel-audit', page_path: '/lp/parcel-audit' }),
+      withSecret(),
+    );
+    expect(res.status).toBe(200);
+    const stored = calls.find(isIntake);
+    expect(stored?.headers['X-Intake-Secret']).toBe('sek');
+    expect(stored?.body).toMatchObject({
+      formId: 'truparcel-lp-parcel-audit',
+      pagePath: '/lp/parcel-audit',
+      firstName: 'Jane',
+      email: 'jane@acme.com',
+      annualSpend: '1m_5m',
+      annualSpendLabel: '$1M – $5M',
+      emailSent: true,
+    });
+  });
+
+  it('returns 200 when Postmark fails but the lead was stored', async () => {
+    const { calls } = stubFetch([{ status: 422, body: { Message: 'oh no' } }, { status: 201, body: {} }]);
+    const res = await handleContact(postJson(VALID_BODY), withSecret());
+    expect(res.status).toBe(200);
+    expect(calls.find(isIntake)?.body).toMatchObject({ emailSent: false, emailError: expect.stringMatching(/Postmark 422/) });
+  });
+
+  it('returns 500 only when both the email and the store fail', async () => {
+    stubFetch([{ status: 422, body: {} }, { status: 503, body: {} }]);
+    const res = await handleContact(postJson(VALID_BODY), withSecret());
+    expect(res.status).toBe(500);
   });
 });

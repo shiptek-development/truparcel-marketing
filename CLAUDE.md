@@ -24,9 +24,11 @@ repo and still describes how the code works; brand/copy rules are overridden by 
 4. **Domain is a placeholder** (`truparcel.com`) until DNS moves to Cloudflare. Update it in
    `src/config/brand.ts`, `src/components/CanonicalTag.tsx`, `worker/index.ts` (`CANONICAL_BASE`),
    `scripts/generate-page-meta.js` (`SITE_URL`/`ORG_ID`) and `index.html`.
-5. **Lead source.** The contact form passes `siteBrand` (from the `SITE_BRAND` Worker var) to the Postmark
-   `InternalContactForm` template so the team can tell TruParcel leads apart. Forms that post to PigeonAI
-   should carry the same site marker (planned — see below).
+5. **Lead source.** Contact submissions and 404s go to PigeonAI website-intake (`worker/api/pigeonai.ts`), which
+   stamps every record `site: 'truparcel'`; the careers form sends `site=truparcel` too. The contact form also
+   passes `siteBrand` (from the `SITE_BRAND` Worker var) to the Postmark `InternalContactForm` template.
+   Form ids are `truparcel-*` (ShipRx's are `shiprx-*`). Requires PigeonAI with the `site` field
+   (shiptek-pigeonai `feat/website-site-marker`); older PigeonAI ignores it and files records as ShipRx.
 
 Open work and pending decisions: [`docs/TODO.md`](./docs/TODO.md).
 
