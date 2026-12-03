@@ -46,6 +46,9 @@ _Started 2026-12-02._
 - [ ] Merge + deploy the PigeonAI change **before** TruParcel goes live (older PigeonAI files
       TruParcel records as ShipRx).
 - [ ] Set Worker secret `PIGEONAI_INTAKE_SECRET` (same value as the ShipRx Worker).
+- [ ] PigeonAI CORS: add the real TruParcel domain (+ `www`, + the workers.dev preview) to
+      `ApplicationSecurity.createCorsConfiguration()` — until then the careers form, which posts
+      from the browser, is blocked. (Contact + 404s go server-to-server and are unaffected.)
 - [ ] PigeonAI UI: add a Site column/filter in the Website section and Career Manager (API supports
       `site=` already).
 - [ ] ShipRx site needs no change (blank `site` defaults to `shiprx`); optionally send it explicitly.
