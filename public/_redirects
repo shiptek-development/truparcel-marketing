@@ -1,0 +1,5 @@
+# Host-level redirects for the TruParcel site (Cloudflare format: <source> <destination> <status>).
+# The ShipRx legacy-URL list was intentionally not carried over — this domain has no history.
+/savings-calculator   /contact   302
+/blog                 /          302
+/blog/*               /          302

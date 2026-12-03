@@ -1,0 +1,59 @@
+name: Manual Deploy
+
+# On-demand deploy of an arbitrary branch or SHA (e.g. to roll back to a known
+# good commit) — triggered from the Actions tab. The normal CI / Deploy already
+# builds + deploys master HEAD in a single job; this exists for deploying a ref
+# other than master HEAD. Builds and deploys in one job (no artifact handoff).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or SHA to deploy'
+        required: true
+        default: 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy to Cloudflare Workers
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_VWO_ACCOUNT_ID: ${{ secrets.VITE_VWO_ACCOUNT_ID }}
+          VITE_GA4_MEASUREMENT_ID: ${{ secrets.VITE_GA4_MEASUREMENT_ID }}
+          VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
+          VITE_CALENDLY_URL: ${{ secrets.VITE_CALENDLY_URL }}
+          VITE_BRAND: truparcel
+          VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
+          VITE_CONTACT_EMAIL: ${{ secrets.VITE_CONTACT_EMAIL }}
+          VITE_CONTACT_PHONE: ${{ secrets.VITE_CONTACT_PHONE }}
+
+      - name: Deploy to Cloudflare Workers
+        if: vars.DEPLOY_ENABLED == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_TAG: ${{ inputs.ref }}
+        run: |
+          DEPLOY_MESSAGE="manual: $(git log -1 --pretty=%s)"
+          npx wrangler deploy --message "$DEPLOY_MESSAGE" --tag "$DEPLOY_TAG"

@@ -1,0 +1,1165 @@
+{
+  "/": {
+    "title": "Parcel Audit & Carrier Contract Negotiation | TruParcel",
+    "h1": "Your Parcel Spend Is More Negotiable Than You Think.",
+    "description": "Parcel contracts are complex, and carriers negotiate them daily. TruParcel equips you with benchmarks, audits, and a clear plan so you save 20–30% on average.",
+    "heroImage": "https://truparcel.com/assets/images/truparcel-hero-sorting-lines-002-26.webp"
+  },
+  "/about": {
+    "title": "About TruParcel — The Team Behind the Savings | TruParcel",
+    "h1": "Empowering Shippers with Data-Driven Clarity",
+    "description": "Meet the TruParcel team. We've helped businesses save 20-30% on parcel shipping through carrier audits, contract analysis, and negotiation.",
+    "schema": {
+      "@type": "AboutPage",
+      "@id": "https://truparcel.com/about#webpage",
+      "url": "https://truparcel.com/about",
+      "name": "About TruParcel",
+      "isPartOf": {
+        "@id": "https://truparcel.com/#organization"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Leadership Team",
+        "itemListElement": [
+          {
+            "@type": "Person",
+            "name": "James Matthews",
+            "jobTitle": "EVP of Operations",
+            "image": "https://truparcel.com/assets/team-james-matthews.png",
+            "worksFor": {
+              "@id": "https://truparcel.com/#organization"
+            },
+            "description": "James leads the operational side of TruParcel with 30+ years of parcel and supply chain expertise."
+          },
+          {
+            "@type": "Person",
+            "name": "Mike Hooghkirk",
+            "jobTitle": "EVP of Sales",
+            "image": "https://truparcel.com/assets/team-mike-hooghkirk.png",
+            "worksFor": {
+              "@id": "https://truparcel.com/#organization"
+            },
+            "description": "Mike co-founded TruParcel to bring elite logistics expertise to businesses of all sizes."
+          },
+          {
+            "@type": "Person",
+            "name": "Todd Wallin",
+            "jobTitle": "EVP of Finance",
+            "image": "https://truparcel.com/assets/team-todd-wallin.png",
+            "worksFor": {
+              "@id": "https://truparcel.com/#organization"
+            },
+            "description": "Todd brings 20+ years of business ownership and international sourcing experience to TruParcel."
+          },
+          {
+            "@type": "Person",
+            "name": "Josue Tello",
+            "jobTitle": "VP of Product & Engineering",
+            "image": "https://truparcel.com/assets/team-josue-tello.png",
+            "worksFor": {
+              "@id": "https://truparcel.com/#organization"
+            },
+            "description": "Josue leads the technology and platform strategy that scales TruParcel audit capabilities."
+          }
+        ]
+      }
+    }
+  },
+  "/careers": {
+    "title": "Careers & Culture | Join the Team at TruParcel | TruParcel",
+    "h1": "Building the Future of Parcel & Logistics Optimization",
+    "description": "Discover career opportunities at TruParcel. We're continuously building a world-class team across data analytics, logistics, engineering, and client success.",
+    "schema": {
+      "@type": "WebPage",
+      "@id": "https://truparcel.com/careers#webpage",
+      "url": "https://truparcel.com/careers",
+      "name": "Careers at TruParcel",
+      "isPartOf": {
+        "@id": "https://truparcel.com/#organization"
+      }
+    }
+  },
+  "/contact": {
+    "title": "Contact TruParcel — Schedule a Free Spend Analysis | TruParcel",
+    "h1": "Get in Touch with Our Logistics Experts",
+    "description": "Get in touch with TruParcel. Schedule a free parcel spend analysis and we get back within one business day. No commitment, no upfront cost.",
+    "schema": {
+      "@type": "ContactPage",
+      "@id": "https://truparcel.com/contact#webpage",
+      "url": "https://truparcel.com/contact",
+      "name": "Contact TruParcel",
+      "isPartOf": {
+        "@id": "https://truparcel.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://truparcel.com/#organization"
+      }
+    }
+  },
+  "/privacy": {
+    "title": "Privacy Policy — TruParcel Data Protection | TruParcel",
+    "h1": "Privacy Policy",
+    "description": "TruParcel's privacy policy describing how we collect, use, and safeguard your information.",
+    "schema": {
+      "@type": "WebPage",
+      "@id": "https://truparcel.com/privacy#webpage",
+      "url": "https://truparcel.com/privacy",
+      "name": "Privacy Policy",
+      "isPartOf": {
+        "@id": "https://truparcel.com/#organization"
+      }
+    }
+  },
+  "/resources/carrier-guides": {
+    "title": "Carrier Guides — FedEx, UPS, USPS, DHL & More | TruParcel",
+    "h1": "The TruParcel Carrier Guide Library",
+    "description": "Guides for business shippers on FedEx, UPS, USPS, DHL, regional carriers, and freight — surcharges, billing errors, contract terms, and how to optimize each.",
+    "schema": {
+      "@type": "CollectionPage",
+      "@id": "https://truparcel.com/resources/carrier-guides#page",
+      "url": "https://truparcel.com/resources/carrier-guides",
+      "name": "TruParcel Carrier Guides",
+      "isPartOf": {
+        "@id": "https://truparcel.com/#organization"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://truparcel.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Carrier Guides"
+          }
+        ]
+      }
+    }
+  },
+  "/resources/carrier-guides/dhl": {
+    "title": "DHL Carrier Guide — Surcharges & Contracts | TruParcel",
+    "h1": "The DHL Carrier Guide for Business Shippers",
+    "description": "Complete DHL guide for business shippers — surcharges, billing errors, refund claims, contract structures, and when DHL is right for international shipping.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/carrier-guides/dhl#article",
+        "url": "https://truparcel.com/resources/carrier-guides/dhl",
+        "headline": "DHL Carrier Guide — Surcharges, Billing Errors, Contracts & More",
+        "articleSection": "Carrier Guides",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Carrier Guides",
+              "item": "https://truparcel.com/resources/carrier-guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "DHL"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does DHL have a money-back guarantee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. DHL Express offers a money-back guarantee on most express services including DHL Express Worldwide, DHL Express 12:00, and DHL Express 9:00. Claims must be filed within 30 calendar days of the scheduled delivery date. DHL does not proactively issue refunds — claims must be actively filed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does DHL calculate dimensional weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DHL Express uses a DIM factor of 5,000 for measurements in centimeters (L × W × H ÷ 5,000) for international shipments, equivalent to a factor of 139 for measurements in inches. The billed weight is the greater of actual weight or dimensional weight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I negotiate DHL pricing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. DHL negotiates commercial pricing through Negotiated Service Agreements (NSAs) for high-volume shippers. NSA terms include base rate discounts by service level and weight break, fuel surcharge provisions, and volume commitment structures. Fuel surcharge caps and annual rate increase provisions are among the most impactful negotiable elements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does DHL compare to FedEx International and UPS Worldwide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DHL has historically maintained the deepest international network, particularly in emerging markets and remote international destinations. FedEx International Priority and UPS Worldwide Express are credible alternatives on most major lanes. The right approach for most international shippers is a primary/secondary structure that maintains competitive pressure on the primary carrier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does DHL do domestic U.S. shipping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DHL Express is not a competitive domestic U.S. carrier for standard ground or domestic express services. DHL eCommerce provides some domestic services through postal and delivery partner networks. For domestic U.S. parcel volume, UPS, FedEx, and USPS are the appropriate carriers."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/resources/carrier-guides/fedex": {
+    "title": "FedEx Carrier Guide — Surcharges & Contracts | TruParcel",
+    "h1": "The FedEx Carrier Guide for Business Shippers",
+    "description": "FedEx surcharges, billing errors, refund claims, contract negotiation, and how FedEx compares to UPS — what high-volume business shippers need to know.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/carrier-guides/fedex#article",
+        "url": "https://truparcel.com/resources/carrier-guides/fedex",
+        "headline": "FedEx Carrier Guide — Surcharges, Billing Errors & Contract Negotiation",
+        "articleSection": "Carrier Guides",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Carrier Guides",
+              "item": "https://truparcel.com/resources/carrier-guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "FedEx"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does FedEx perform on domestic express compared to UPS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FedEx is strong — particularly for early morning and overnight delivery commitments. UPS is competitive across most domestic express service levels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does FedEx Ground compare to UPS Ground?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FedEx Ground has improved significantly following network integration. UPS Ground has historically maintained strong delivery density in most markets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which carrier is better for international shipping, FedEx or UPS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both are competitive on major international lanes. FedEx is particularly strong on International Priority services to key global markets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How complex are FedEx surcharges compared to UPS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both carriers have high surcharge complexity with frequent schedule changes and multiple tiers. FedEx's January 2026 cubic volume additions to additional handling and oversize thresholds are a recent example of the ongoing complexity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the FedEx contract structure negotiable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, FedEx contracts are negotiable at sufficient volume. Key negotiable elements include base rate discounts by service and weight, fuel surcharge caps, residential delivery surcharge reductions, and delivery area surcharge waivers for specific ZIP tiers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the FedEx claims process compare to UPS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both FedEx and UPS have documentation-heavy claims processes with strict filing deadlines. Missing the 15-calendar-day window for service guarantee claims is the most common reason recoverable money goes uncollected."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/resources/carrier-guides/freight": {
+    "title": "Freight Guide — LTL Accessorials, Billing & Claims | TruParcel",
+    "h1": "The Freight Guide for Business Shippers",
+    "description": "Complete freight guide for business shippers — LTL accessorial charges, billing errors, Carmack Amendment claims, tariff pricing, and FAK provisions.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/carrier-guides/freight#article",
+        "url": "https://truparcel.com/resources/carrier-guides/freight",
+        "headline": "Freight Guide — LTL Accessorials, Billing Errors, Carmack Amendment & Contracts",
+        "articleSection": "Carrier Guides",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Carrier Guides",
+              "item": "https://truparcel.com/resources/carrier-guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Freight"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between LTL and FTL freight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LTL (Less-Than-Truckload) freight shares trailer space with other shippers and is priced per hundredweight based on freight class. FTL (Full Truckload) dedicates a full trailer to one shipper and is priced per load. LTL is typically cost-effective under 10,000–12,000 lbs; FTL is often more economical for heavier shipments, provides lower damage risk from reduced terminal handling, and offers faster transit in many lanes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a freight class and how does it affect shipping cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Freight class is an NMFC (National Motor Freight Classification) system of 18 classes from 50 to 500 that determines LTL pricing. Class is based on density (weight per cubic foot), stowability, handling difficulty, and liability. Higher classes command higher per-hundredweight rates. Incorrect freight class at tender results in carrier reclassification and a higher invoice after delivery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do I have to file a freight claim under the Carmack Amendment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Carmack Amendment (49 U.S.C. § 14706) gives shippers 9 months from delivery (or expected delivery for complete loss) to file a cargo claim. Separately, overcharge claims have an 18-month statute of limitations from the invoice date. Carriers must acknowledge cargo claims within 30 days and provide final disposition within 120 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is FAK in freight shipping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FAK (Freight All Kinds) is a contracted rate provision that rates a range of NMFC freight classes as a single class regardless of actual commodity classification. For example, a FAK provision might rate all classes 85–150 as class 85. FAK simplifies billing and protects shippers with mixed commodity profiles from high-class reclassification surcharges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the most common LTL freight billing errors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The most common LTL freight billing errors are: freight class misclassification (carrier-initiated reclassification applied incorrectly or to the wrong shipment); incorrect dimensions or weight (reweigh applied when shipper measurement was accurate); duplicate charges (same PRO billed twice); incorrect FAK application (carrier billing system ignores FAK provision); accessorial misapplication (liftgate or residential charged on dock-equipped or commercial locations); and incorrect discount application (wrong tariff base or discount percentage used)."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/resources/carrier-guides/regional-carriers": {
+    "title": "Regional Carriers Guide — OnTrac, LSO & More | TruParcel",
+    "h1": "The Regional Carriers Guide for Business Shippers",
+    "description": "Complete guide to regional parcel carriers — OnTrac, LSO, Spee-Dee, and others — pricing, billing errors, claims, agreements, and carrier mix strategy.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/carrier-guides/regional-carriers#article",
+        "url": "https://truparcel.com/resources/carrier-guides/regional-carriers",
+        "headline": "Regional Carriers Guide — OnTrac, LSO, Spee-Dee & More",
+        "articleSection": "Carrier Guides",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Carrier Guides",
+              "item": "https://truparcel.com/resources/carrier-guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Regional Carriers"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the major regional parcel carriers in the U.S.?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Major U.S. regional parcel carriers include OnTrac (Western U.S.), LSO / Lone Star Overnight (South Central, primarily Texas), Spee-Dee Delivery (Midwest and Upper Midwest), Courier Express (Northeast), and Pitt Ohio (Mid-Atlantic and Midwest). Service territories and carrier ownership change frequently."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are regional carriers cheaper than UPS and FedEx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Regional carriers typically offer lower total cost within their service territory — lower base rates, lower residential surcharges, lower fuel surcharges, and lower peak surcharges than UPS and FedEx. The magnitude of the advantage varies by carrier, geography, and shipment profile and requires total cost modeling to quantify."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is OnTrac and where does it deliver?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OnTrac is a Western U.S. regional parcel carrier operating in California, Arizona, Nevada, Oregon, Washington, Utah, Colorado, Idaho, and New Mexico, with ongoing expansion. OnTrac competes with UPS and FedEx Ground in the Western U.S. and typically offers meaningfully lower rates for residential deliveries in its service territory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does it make sense to use a regional carrier instead of UPS or FedEx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Regional carriers make sense when you have significant delivery concentration in their service territory, particularly for residential deliveries; when total cost modeling (including all surcharges) confirms a per-package advantage; and when service performance validation confirms the carrier reliably meets delivery commitments in your core markets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do regional carriers offer service guarantees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most regional carriers offer service guarantees on express and time-definite services, but guarantee terms vary by carrier. Claim windows are carrier-specific and some are shorter than the 15-day window at UPS and FedEx. Service guarantee claims must be actively filed — regional carriers do not proactively issue credits for missed commitments."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/resources/carrier-guides/ups": {
+    "title": "UPS Carrier Guide — Surcharges & Contracts | TruParcel",
+    "h1": "The UPS Carrier Guide for Business Shippers",
+    "description": "UPS surcharges, billing errors, refund claims, contract negotiation, and how UPS compares to FedEx — what high-volume business shippers need to know.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/carrier-guides/ups#article",
+        "url": "https://truparcel.com/resources/carrier-guides/ups",
+        "headline": "UPS Carrier Guide — Surcharges, Billing Errors, Refunds & Contracts",
+        "articleSection": "Carrier Guides",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Carrier Guides",
+              "item": "https://truparcel.com/resources/carrier-guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "UPS"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does UPS Ground compare to FedEx Ground?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UPS Ground has historically maintained stronger delivery density in most U.S. markets. FedEx Ground has improved significantly following network integration. For B2B commercial ground shipping, UPS is often the benchmark; for certain residential geographies, results vary by market."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is UPS SurePost and when should I use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UPS SurePost combines UPS pickup and line-haul with USPS last-mile delivery. It is most cost-effective for lightweight residential packages, particularly those under one pound, where it significantly reduces residential surcharge exposure compared to standard UPS Ground rates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the UPS contract structure negotiable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, UPS contracts are negotiable at sufficient volume. Key negotiable elements include base rate discounts by service and weight, fuel surcharge caps, residential delivery surcharge reductions, delivery area surcharge waivers for specific ZIP tiers, and minimum revenue commitment flexibility."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the UPS claims process work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UPS service guarantee claims must be filed within 15 calendar days of the scheduled delivery date. Billing dispute deadlines vary by claim type. Claims are filed through the UPS Billing Center. Credits are applied to the account on subsequent invoices, not as cash refunds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do UPS surcharges compare to FedEx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both UPS and FedEx have high surcharge complexity with frequent schedule changes. Key structural differences include the dimensional factor used for DIM weight calculations and their respective fuel surcharge index tables. A direct comparison requires modeling your actual shipment mix against both carriers' surcharge schedules."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/resources/carrier-guides/usps": {
+    "title": "USPS Carrier Guide — Pricing & Billing Errors | TruParcel",
+    "h1": "The USPS Carrier Guide for Business Shippers",
+    "description": "Complete USPS guide for business shippers — pricing structures, billing errors, refund claims, contract options, and when USPS fits your carrier mix.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/carrier-guides/usps#article",
+        "url": "https://truparcel.com/resources/carrier-guides/usps",
+        "headline": "USPS Carrier Guide — Pricing, Billing Errors, Refunds & More",
+        "articleSection": "Carrier Guides",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Carrier Guides",
+              "item": "https://truparcel.com/resources/carrier-guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "USPS"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does USPS charge a residential delivery surcharge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. USPS does not apply a residential delivery surcharge. This is one of the most significant structural cost differences between USPS and private carriers like UPS and FedEx, which both charge a per-package residential surcharge on every residential delivery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does USPS dimensional weight work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "USPS applies dimensional weight pricing only to packages that exceed one cubic foot (1,728 cubic inches). Packages at or below one cubic foot are billed at actual weight only, using a DIM factor of 166. This is a meaningful advantage over UPS and FedEx, which apply DIM weight to all packages regardless of size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund from USPS for a late delivery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, but only for Priority Mail Express, which carries a money-back guarantee. Claims must be filed within 30 calendar days of the mailing date. Priority Mail and Ground Advantage do not carry a service guarantee refund. Billing error disputes must also be filed within 30 days of the billing date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a USPS Negotiated Service Agreement (NSA)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A USPS Negotiated Service Agreement is a custom pricing contract available to high-volume shippers. NSAs can include discounts beyond Commercial Base Pricing rates in exchange for volume commitments. NSA terms are subject to Postal Regulatory Commission review and typically run 2–3 years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does USPS make sense over UPS or FedEx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "USPS is most cost-competitive for lightweight packages under one pound, residential deliveries (no residential surcharge), rural and remote addresses, and Saturday delivery without surcharge. For heavier packages, time-definite express delivery, or B2B commercial shipments requiring detailed tracking, private carriers typically outperform USPS."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/resources/case-studies": {
+    "title": "Client Case Studies — Real Savings, Real Businesses | TruParcel",
+    "h1": "Client Case Studies & Results",
+    "description": "Real TruParcel client case studies — see how businesses saved 20-30% on parcel shipping through contract analysis, audits, and negotiation.",
+    "schema": {
+      "@type": "CollectionPage",
+      "@id": "https://truparcel.com/resources/case-studies#page",
+      "url": "https://truparcel.com/resources/case-studies",
+      "name": "TruParcel Client Case Studies",
+      "isPartOf": {
+        "@id": "https://truparcel.com/#organization"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://truparcel.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Case Studies"
+          }
+        ]
+      }
+    }
+  },
+  "/resources/gri-report": {
+    "title": "GRI Report — UPS & FedEx Rate Increase Data | TruParcel",
+    "h1": "UPS & FedEx General Rate Increase Report",
+    "description": "Track UPS and FedEx General Rate Increase history. TruParcel's GRI report shows year-over-year rate changes and historical data for benchmarking.",
+    "schema": [
+      {
+        "@type": "Article",
+        "@id": "https://truparcel.com/resources/gri-report#article",
+        "url": "https://truparcel.com/resources/gri-report",
+        "headline": "UPS & FedEx General Rate Increase Report",
+        "articleSection": "Industry Reports",
+        "license": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "publisher": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://truparcel.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "GRI Report"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a General Rate Increase (GRI)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A General Rate Increase is an annual adjustment to UPS and FedEx's published base rates, typically announced in Q4 and effective January of the following year. GRIs apply to all services — air and ground — and affect both list rate shippers and negotiated contract shippers. The net impact on any individual account depends on how discounts are structured within the contract."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the GRI apply to negotiated contract rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — but the impact depends on how discounts are structured. Percentage-off discount contracts mean the dollar amount of the increase compounds as the base rate rises. Some contracts include GRI cap provisions that limit how much of the increase passes through to the shipper. Most do not include these provisions unless they were specifically negotiated."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much have UPS and FedEx rates increased since 2018?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The ground residential minimum charge has increased 65% for FedEx — from $11.18 in 2018 to $18.44 in 2026 — and 63% for UPS, from $11.37 to $18.49 over the same period. Annual GRI percentages ranged from 4.9% to 6.9% across those eight years. The compounding effect of sequential annual increases is significantly larger than any single year's percentage suggests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do UPS and FedEx always announce the same GRI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UPS and FedEx have matched each other's GRI percentage exactly in every year since 2022. This reflects the duopolistic structure of the U.S. parcel carrier market. Switching carriers will not reduce GRI exposure — both carriers raise at comparable rates. The more productive question is how the contract is structured relative to the increase and whether the current rate reflects the shipper's actual volume leverage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does the 2026 GRI take effect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 2026 GRI took effect in January 2026 for both UPS and FedEx. Exact effective dates can vary by service type and are documented in the downloadable GRI report. Negotiated contract terms may affect when and how the increase applies to specific accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best way to respond to a GRI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Four actions are worth taking in the weeks following a GRI announcement: audit your contract structure to understand how the GRI is absorbed; review full surcharge exposure beyond the headline rate percentage; audit recent invoices for billing errors that are now more expensive at higher rates; and prepare for the next contract negotiation using the GRI as leverage for restructuring."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "UPS & FedEx General Rate Increase Historical Data 2016–2026",
+        "description": "Annual GRI percentages for UPS and FedEx from 2016 to 2026, plus ground residential fees, commercial minimum charges, and ground residential minimum totals from 2018 to 2026.",
+        "url": "https://truparcel.com/resources/gri-report#historical-data",
+        "creator": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "temporalCoverage": "2016/2026",
+        "license": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "UPS rate increase history"
+          },
+          {
+            "@type": "Thing",
+            "name": "FedEx rate increase history"
+          },
+          {
+            "@type": "Thing",
+            "name": "Parcel carrier GRI data"
+          }
+        ]
+      }
+    ]
+  },
+  "/services/contract-analysis": {
+    "title": "TruParcel: Carrier Contract Analysis — UPS, FedEx, USPS, DHL",
+    "h1": "Surface the Hidden Costs in Your Carrier Contracts",
+    "description": "Carrier contracts bury cost drivers in surcharges and fine print. TruParcel equips you with clause-by-clause benchmarks so you enter renewal knowing what to…",
+    "heroImage": "https://truparcel.com/assets/images/contract-analysis-hero.webp",
+    "schema": [
+      {
+        "@type": "Service",
+        "@id": "https://truparcel.com/services/contract-analysis#service",
+        "name": "Carrier Contract Analysis",
+        "serviceType": "Carrier Contract Analysis",
+        "description": "Forensic analysis of UPS, FedEx, USPS, and DHL parcel contracts. Benchmarks every term against current market rates and identifies hidden cost drivers before contract renewal.",
+        "provider": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "url": "https://truparcel.com/services/contract-analysis"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is carrier contract analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Carrier contract analysis is a systematic, clause-by-clause review of your UPS, FedEx, USPS, DHL, or regional carrier contracts — benchmarking your rates, surcharges, accessorial fees, and service guarantee terms against current market standards. The goal is to identify where your contract underperforms, where leverage exists before renewal, and where you're paying more than companies at comparable shipping volumes. It's different from a refund audit, which reviews invoices for billing errors. Contract analysis examines the terms that govern what you're billed in the first place."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know if my UPS or FedEx contract is competitive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The honest answer: you can't know without market data. Most companies benchmark against the carrier's published tariff, which tells you how much you're saving versus list price — not whether those savings are competitive for a company at your volume and shipping profile. A UPS or FedEx contract that looks strong against the published rate schedule can still be significantly behind market if the discount tiers, surcharge structures, and accessorial terms weren't negotiated with real benchmarks in hand. That's precisely what carrier contract analysis is designed to determine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is typically negotiable in a carrier contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "More than most companies realize. Base rate discounts and tier thresholds are the most visible, but surcharge structures — fuel surcharges, residential fees, extended area surcharges — are often negotiable and compound significantly across high volume. Minimum volume commitments, service guarantee terms, accessorial fee schedules, and renewal notice windows are all negotiable with the right data and positioning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should I review my carrier contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At minimum, before every renewal — and ideally on an annual basis even between renewals. Carrier pricing evolves, market benchmarks shift, and your own shipping profile changes in ways that affect what terms you can command. A contract that was competitive three years ago may no longer reflect your volume or the current market."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "We negotiated our own contract — do we still need an analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — and this is one of the most common situations we work in. Companies that negotiate in-house often achieve real savings over published tariffs. What they typically lack is market benchmark data — what are companies at comparable volume profiles actually paying for similar service levels? Without that reference point, there's no way to know how far the conversation could have gone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TruParcel charge for contract analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel's fees are 100% performance-based — tied to the savings we identify and help you secure. There's no upfront cost, no retainer, and no charge if the analysis doesn't produce results. Every engagement begins under a mutual NDA, so your contract data and shipping details are protected before anything is shared."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you analyze contracts for multiple carriers at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We analyze UPS, FedEx, USPS, DHL, and regional carriers — simultaneously, across all your contracts. Cross-carrier analysis is often where the most significant insights come from: understanding how your volume distribution across carriers affects your leverage with each one, and whether your carrier mix is optimized for your shipping profile."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after the contract analysis is complete?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The analysis is the beginning, not the end. The findings feed directly into rate negotiation — we use the benchmarks and identified gaps to prepare your carrier negotiation strategy and support the conversation. From there, our refund auditing service monitors ongoing invoice accuracy against the terms you've secured."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/services/rate-negotiation": {
+    "title": "Parcel Rate Negotiation — Lower Your Shipping Costs | TruParcel",
+    "h1": "Level the Playing Field in Carrier Negotiations",
+    "description": "Carriers negotiate daily; most shippers don't. TruParcel equips you with market benchmarks and a clear plan, so you can save 20–30% on average.",
+    "heroImage": "https://truparcel.com/assets/images/rate-negotiation-hero-001-36.webp",
+    "schema": [
+      {
+        "@type": "Service",
+        "@id": "https://truparcel.com/services/rate-negotiation#service",
+        "name": "Parcel Rate Negotiation",
+        "serviceType": "Carrier Rate Negotiation",
+        "description": "End-to-end UPS, FedEx, USPS, and DHL contract negotiation. Average client savings of 20-30%. Performance-based — no upfront fees.",
+        "provider": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "url": "https://truparcel.com/services/rate-negotiation"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is parcel contract negotiation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Parcel contract negotiation is the process of securing improved rates, surcharge structures, service guarantee terms, and accessorial fee schedules from carriers like UPS, FedEx, USPS, and DHL. A negotiated contract replaces published tariff rates with terms specific to your business — your volume, your service levels, your carrier mix. The difference between a well-negotiated contract and a poorly structured one can represent 20–40% of your annual parcel spend."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I hire a third party for carrier contract negotiation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For most companies spending $500K or more annually on parcel shipping, the answer is yes — and the reason comes down to benchmarks and expertise. Carriers negotiate contracts every day. Their teams know what terms are standard, what concessions are available, and where they're willing to move. Most in-house teams do this once every few years, without market data on what comparable companies are actually paying. A third-party negotiation partner levels that asymmetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get better UPS or FedEx rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three things move the conversation: a complete shipping profile, market benchmarks, and carrier-specific negotiation expertise. Your shipping profile gives you a documented basis for what you're asking. Market benchmarks tell you what companies at your spend level are actually paying — replacing the published tariff as your reference point. And carrier expertise tells you where UPS or FedEx have genuine flexibility and how to sequence the conversation for the best outcome."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can I save by renegotiating my carrier contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel clients typically save 20–30% on average, with some engagements reaching up to 40%. The actual savings depend on how far your current contract is from market rates, your shipping profile and volume level, how your carrier mix is structured, and how long since your last negotiation. Companies that have never formally negotiated tend to see the largest improvements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can TruParcel negotiate with multiple carriers at the same time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — and this is one of the most effective approaches available. Negotiating with multiple carriers simultaneously introduces competitive tension into each conversation. When UPS knows FedEx is at the table, and FedEx knows the same about UPS, both carriers move further than they would in a bilateral discussion. TruParcel negotiates across UPS, FedEx, USPS, DHL, and regional carriers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TruParcel charge for negotiation services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel's fees are 100% performance-based — a percentage of the savings secured through the negotiation. There is no upfront cost, no retainer, and no fee if we don't improve your terms. Every engagement begins with a mutual NDA before any data is shared, and our incentives are entirely aligned with the outcome: we earn when you save."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if we already have a logistics team — do we still need TruParcel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — and this is one of the most common situations we work in. For companies with a logistics team, we work alongside them, not around them. What we bring is real market benchmark data from comparable contracts, carrier-specific knowledge built across hundreds of negotiations, and a fully documented shipping profile that gives your team a stronger basis for every ask."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a carrier contract negotiation take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The preparation phase — shipping profile analysis, contract review, benchmark research, and strategy development — typically takes two to four weeks. The carrier negotiation itself can range from a few weeks to a few months depending on how many carriers are involved, whether you're negotiating new contracts or renewals, and how quickly carriers respond."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/services/refund-auditing": {
+    "title": "Recover Hidden Parcel Shipping Overcharges | TruParcel",
+    "h1": "Recover What's Yours with Automated Parcel Audits",
+    "description": "Carrier invoices hide billing errors and missed refunds. TruParcel gives you visibility into every UPS, FedEx & USPS charge so you recover what you're owed.",
+    "heroImage": "https://truparcel.com/assets/images/refund-auditing-hero.webp",
+    "schema": [
+      {
+        "@type": "Service",
+        "@id": "https://truparcel.com/services/refund-auditing#service",
+        "name": "Parcel Audit & Refund Recovery",
+        "serviceType": "Parcel Refund Recovery",
+        "description": "Audits UPS, FedEx, USPS, and DHL invoices to identify and file refunds for late deliveries, billing errors, and invalid surcharges. Performance-based fee — clients pay only from recovered refunds.",
+        "provider": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "url": "https://truparcel.com/services/refund-auditing"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a parcel audit service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A parcel audit service systematically reviews carrier invoices on your behalf to identify billing errors, service failures, and overcharges — then files refund claims with the carrier to recover what you're owed. Carriers process millions of shipments daily; errors are routine and most go unclaimed because they're buried in invoice detail that no one reviews. A parcel audit service closes that gap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is small parcel auditing software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "\"Small parcel\" is a logistics industry term for individual packages shipped through carriers like UPS, FedEx, USPS, and DHL — it has nothing to do with company size or the dimensions of the packages themselves. Small parcel auditing software automates the review of these carrier invoices, checking every charge against your contracted rates and filing refund claims automatically when errors are found."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a parcel audit cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel operates on a 100% performance-based fee structure. We earn a percentage of the refunds we recover for you — there is no upfront cost, no retainer, and no minimum commitment. If we don't recover anything, you don't pay anything. Our incentives are entirely aligned with yours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take to see results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most clients receive their first analysis within 48 hours of connecting their carrier accounts. The integration is straightforward — it takes minutes to set up, requires no changes to how you ship, and doesn't require IT involvement for most configurations. Refund claims begin filing automatically from there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "We already use a parcel audit company — why would we switch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That's a fair question and one we hear often. Many of our clients came from other audit companies. The most common reasons for switching: the previous provider was only reviewing a sample of invoices, recovery was declining without explanation, or they wanted a more consultative relationship beyond just refund processing. We're happy to do a side-by-side comparison — one call is usually enough to tell you whether it's worth exploring."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which carriers do you work with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel integrates with UPS, FedEx, USPS, DHL, and regional carriers. If your shipping profile spans multiple carriers — which is common at higher volumes — our software consolidates all of them into a single audit workflow. You don't need separate processes for each carrier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is our shipping data kept confidential?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every client engagement at TruParcel begins with a mutual NDA before any data is shared or reviewed. Your carrier account details, invoice data, and contract terms are never shared outside of the audit process. Data security and confidentiality are foundational to how we operate — not an afterthought."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size companies do you work with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel is designed for companies spending $500,000 or more annually on parcel shipping. At that threshold, billing errors become a predictable, ongoing source of recoverable revenue rather than a rare event. Volume is the qualifying factor — not company headcount, industry, or package dimensions."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/services/shipping-strategy": {
+    "title": "Parcel Shipping Strategy & Cost Optimization | TruParcel",
+    "h1": "A Parcel Shipping Strategy Built Around Your Data",
+    "description": "Carrier mix and service levels shape every parcel dollar you spend. TruParcel gives you a data-backed strategy across carriers so you can save 20–30% on…",
+    "heroImage": "https://truparcel.com/assets/images/shipping-strategy-hero-drone-002-45.webp",
+    "schema": [
+      {
+        "@type": "Service",
+        "@id": "https://truparcel.com/services/shipping-strategy#service",
+        "name": "Parcel Shipping Strategy",
+        "serviceType": "Shipping Strategy Consulting",
+        "description": "Strategic optimization of parcel shipping profile across carriers, service levels, and lanes. Typically delivers 20-30% savings on annual spend.",
+        "provider": {
+          "@id": "https://truparcel.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "url": "https://truparcel.com/services/shipping-strategy"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a parcel shipping strategy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A parcel shipping strategy is the set of decisions a company makes about how it ships — carrier selection, service level choices, packaging dimensions, fulfillment location, and zone distribution — that collectively determine what it costs to move a package from origin to destination. It's distinct from contract negotiation, which addresses the rate applied to each shipment. Shipping strategy addresses the variables that determine what rate tier applies, which carrier charges that rate, and how many surcharges get added on top."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I reduce my UPS or FedEx shipping costs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most companies start with contract rates — and that's worth doing. But the more complete answer involves analyzing how you ship, not just what rate you're paying. Carrier mix, packaging analysis, zone distribution, and service level analysis typically identify more savings than a rate renegotiation alone — and those savings don't require a new contract."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is dimensional weight pricing and how does it affect my shipping costs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dimensional weight pricing is a billing method used by UPS, FedEx, USPS, and DHL in which carriers charge based on the greater of actual weight or dimensional weight — calculated by multiplying package dimensions and dividing by a carrier-specific divisor (typically 139 for UPS and FedEx). If the result exceeds the actual weight, you're billed at the dimensional weight rate. For companies shipping products in packaging that isn't tightly fitted to product dimensions, dim weight charges can significantly inflate cost per shipment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is zone skipping in shipping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zone skipping is a shipping strategy in which a company consolidates shipments destined for the same geographic region, transports that consolidated volume to a distribution facility closer to the final destinations, and then injects packages into the carrier network at a lower zone. The result is that individual packages are charged at a lower zone rate, reducing cost per shipment. Zone skipping makes the most sense for companies shipping high volumes to predictable geographic concentrations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know if my carrier mix is optimized?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In most cases, you don't — and that's the honest answer. Carrier mix optimization requires modeling your actual shipment data against each carrier's rate structure, zone maps, surcharge schedules, and service performance across your specific shipment types. A shipping profile analysis is the only way to determine whether your current carrier mix reflects the best balance of cost, performance, and leverage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can shipping strategy optimization save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel clients typically achieve savings of 20–30% on average, with some engagements reaching up to 40%. The savings from shipping strategy are additive to contract negotiation savings — a better contract and a better-structured shipping profile together produce more than either does alone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TruParcel charge for shipping strategy analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TruParcel's fees are 100% performance-based — a percentage of the documented savings generated through the engagement. There is no upfront cost, no retainer, and no fee if we don't deliver measurable improvement. Every engagement is covered by a mutual NDA before any data is shared."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does shipping strategy relate to contract negotiation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shipping strategy and contract negotiation address different parts of the same problem, and they compound when done together. Shipping strategy changes how you ship — carrier selection, packaging, service levels, zone optimization. Contract negotiation changes what rate is applied. The shipping profile analysis that powers a strategy engagement is also the foundation of a stronger contract negotiation, building the intelligence that makes the next carrier conversation fundamentally more effective."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

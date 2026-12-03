@@ -1,0 +1,122 @@
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # required for auto-committing resized images on push
+
+jobs:
+  # One job, no cross-job artifact handoff. The build output stays on this
+  # runner and is deployed directly, so there's nothing to upload/download
+  # between jobs (that artifact step was the recurring point of failure).
+  ci:
+    name: Lint · Type-check · Test · Build · Deploy
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Capture the deploy message now — before the image-resize step may create
+      # an auto-commit that would otherwise become HEAD (and the deploy message).
+      - name: Capture deploy message
+        run: echo "DEPLOY_MESSAGE=$(git log -1 --pretty=%s)" >> "$GITHUB_ENV"
+
+      # Regenerate the page-meta manifest before tests. The CMS commits only the
+      # post markdown (it runs in the browser, so it can't run Node), which
+      # leaves worker/page-meta.json stale for every CMS-authored post and trips
+      # the page-meta invariant test. Regenerating here keeps the test honest
+      # without anyone running `npm run page-meta` by hand. (Sitemap/feed are
+      # intentionally NOT regenerated here — they advertise URLs to Google and
+      # need the future-date filter fixed first; page-meta has no such exposure.)
+      - name: Regenerate page metadata
+        run: npm run page-meta
+
+      # ── Code quality ──────────────────────────────────────────────────────
+      - name: Type check
+        run: npm run type-check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm run test:coverage
+
+      - name: Report Coverage
+        if: always()
+        run: |
+          if [ -f coverage/coverage-summary.json ]; then
+            echo "## Test Coverage Summary" >> $GITHUB_STEP_SUMMARY
+            echo "| Category | Percentage |" >> $GITHUB_STEP_SUMMARY
+            echo "| --- | --- |" >> $GITHUB_STEP_SUMMARY
+            echo "| Lines | $(jq -r '.total.lines.pct' coverage/coverage-summary.json)% |" >> $GITHUB_STEP_SUMMARY
+            echo "| Statements | $(jq -r '.total.statements.pct' coverage/coverage-summary.json)% |" >> $GITHUB_STEP_SUMMARY
+            echo "| Functions | $(jq -r '.total.functions.pct' coverage/coverage-summary.json)% |" >> $GITHUB_STEP_SUMMARY
+            echo "| Branches | $(jq -r '.total.branches.pct' coverage/coverage-summary.json)% |" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      # ── Image optimisation ────────────────────────────────────────────────
+      # Resize any oversized images that were committed (e.g. uploaded via
+      # Decap CMS). On master pushes the resized files are committed back so
+      # large originals never accumulate in the repo. [skip ci] in the commit
+      # message prevents this auto-commit from re-triggering the workflow.
+      - name: Resize oversized images
+        run: npm run resize-images
+
+      # Persist auto-generated assets (resized images and page metadata) so they
+      # stop drifting from the blog content. Master-only + [skip ci] ensures
+      # these commits never re-trigger the workflow. HUSKY=0 avoids running
+      # hooks that may fail or be redundant in CI.
+      - name: Commit auto-generated changes (push to main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: 'chore: sync auto-generated assets [skip ci]'
+          file_pattern: |
+            public/img/**
+            worker/page-meta.json
+
+      # ── Build ─────────────────────────────────────────────────────────────
+      - name: Build
+        run: npm run build
+        env:
+          VITE_VWO_ACCOUNT_ID: ${{ secrets.VITE_VWO_ACCOUNT_ID }}
+          VITE_GA4_MEASUREMENT_ID: ${{ secrets.VITE_GA4_MEASUREMENT_ID }}
+          VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
+          VITE_CALENDLY_URL: ${{ secrets.VITE_CALENDLY_URL }}
+          VITE_BRAND: truparcel
+          VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
+          VITE_CONTACT_EMAIL: ${{ secrets.VITE_CONTACT_EMAIL }}
+          VITE_CONTACT_PHONE: ${{ secrets.VITE_CONTACT_PHONE }}
+
+      # ── Deploy (master push or manual run only — never on PRs) ─────────────
+      # We invoke wrangler directly instead of cloudflare/wrangler-action because
+      # as of @v4 that action doesn't pass `command:` through a shell, so env
+      # vars like $DEPLOY_MESSAGE end up deployed as literal strings. Wrangler is
+      # already installed via `npm ci` (devDep). $DEPLOY_MESSAGE was captured
+      # above (commit subject only — no newlines to confuse wrangler).
+      # Disabled until the TruParcel Cloudflare setup is ready: set the repo
+      # variable DEPLOY_ENABLED=true (Settings → Variables) to turn it on.
+      - name: Deploy to Cloudflare Workers
+        if: vars.DEPLOY_ENABLED == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_TAG: ${{ github.ref_name }}
+        run: npx wrangler deploy --message "$DEPLOY_MESSAGE" --tag "$DEPLOY_TAG"

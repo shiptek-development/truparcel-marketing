@@ -1,0 +1,25 @@
+# robots.txt — TruParcel (test brand site)
+#
+# This site must NOT be indexed. Indexing is blocked with `noindex`
+# (X-Robots-Tag header + robots meta on every page), NOT with Disallow:
+# a crawler that is disallowed never sees the noindex and can still list
+# the bare URL. So search engines are allowed in to read the noindex...
+User-agent: *
+Allow: /
+
+# ...while AI/LLM crawlers (which don't reliably honor noindex) are kept out.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
+# No sitemap on purpose.

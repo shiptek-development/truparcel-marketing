@@ -1,0 +1,37 @@
+[
+  {
+    "id": "james",
+    "name": "James",
+    "fullName": "James",
+    "role": "Logistics Expert",
+    "img": "public/img/authors/james.webp"
+  },
+  {
+    "id": "mike",
+    "name": "Mike",
+    "fullName": "Mike",
+    "role": "Logistics Expert",
+    "img": "public/img/authors/mike.webp"
+  },
+  {
+    "id": "todd",
+    "name": "Todd",
+    "fullName": "Todd",
+    "role": "Logistics Expert",
+    "img": "public/img/authors/todd.webp"
+  },
+  {
+    "id": "brittany",
+    "name": "Brittany",
+    "fullName": "Brittany",
+    "role": "Logistics Expert",
+    "img": "public/img/authors/brittany.webp"
+  },
+  {
+    "id": "loretta",
+    "name": "Loretta",
+    "fullName": "Loretta",
+    "role": "Logistics Expert",
+    "img": "public/img/authors/loretta.webp"
+  }
+]

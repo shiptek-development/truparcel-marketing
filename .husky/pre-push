@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run ESLint auto-fix, then verify no errors remain before allowing push.
+
+echo "Running lint fix..."
+npm run lint:fix
+
+echo "Checking for remaining lint errors..."
+npm run lint
+
+if [ $? -ne 0 ]; then
+  echo "Lint errors found. Fix them before pushing."
+  exit 1
+fi

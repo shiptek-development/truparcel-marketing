@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "truparcel-marketing",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-04-11",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Serve directory index.html at the no-trailing-slash URL (e.g. /admin2).
+    // The default ("auto-trailing-slash") creates contradictory redirects for
+    // real asset directories that contain an index.html (/admin, /admin2):
+    // /admin2/ -> /admin2 -> /admin2/ ... an infinite loop. Dropping the slash
+    // matches the canonical (no-trailing-slash) form the Worker already emits.
+    "html_handling": "drop-trailing-slash",
+    // Without this, Cloudflare serves any request that exactly matches a file
+    // in the asset manifest (the Asset Worker) directly, bypassing our Worker
+    // script entirely. The apex "/" is exactly such a match (-> index.html),
+    // so it was never reaching worker/index.ts: no per-route <title>/<h1>
+    // rewrite, no page-specific JSON-LD, none of the security headers added
+    // in addSecurityHeaders() — confirmed 2026-07-24 by comparing response
+    // headers for "/" (missing HSTS/X-Frame-Options/etc.) against "/about"
+    // (has them all). Every other route has no literal asset match, so it
+    // already fell through to the Worker — this was apex-only. Routing every
+    // request through the Worker first (it's cheap: one JSON lookup + an
+    // HTMLRewriter pass) closes the gap for good instead of special-casing "/".
+    "run_worker_first": true
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "POSTMARK_FROM_EMAIL": "mike@shiprx.com",
+    // Tells the ShipRx team which site a lead came from (Postmark template var).
+    "SITE_BRAND": "TruParcel"
+  }
+}
