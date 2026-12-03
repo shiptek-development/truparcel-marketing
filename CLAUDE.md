@@ -28,6 +28,8 @@ repo and still describes how the code works; brand/copy rules are overridden by 
    `InternalContactForm` template so the team can tell TruParcel leads apart. Forms that post to PigeonAI
    should carry the same site marker (planned — see below).
 
+Open work and pending decisions: [`docs/TODO.md`](./docs/TODO.md).
+
 ### Brand
 
 Source of truth: `docs/brand/TruParcel_Brand_Standards.pdf` and `docs/brand/TruParcel_Logo.pdf`.
