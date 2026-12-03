@@ -11,7 +11,7 @@ on:
       ref:
         description: 'Branch or SHA to deploy'
         required: true
-        default: 'main'
+        default: 'master'
 
 permissions:
   contents: read
