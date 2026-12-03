@@ -1,4 +1,5 @@
 import type { Env } from '../types';
+import { countryOf, forwardToPigeonAI } from './pigeonai';
 
 interface RequestBody {
   first_name: string;
@@ -9,6 +10,10 @@ interface RequestBody {
   annual_spend?: string;
   message?: string;
   referral?: string;
+  /** DOM id of the form instance, e.g. `truparcel-lp-parcel-audit`. */
+  form_id?: string;
+  /** Site path the form was submitted from. */
+  page_path?: string;
 }
 
 const SPEND_LABELS: Record<string, string> = {
@@ -62,45 +67,73 @@ async function _handleContact(request: Request, env: Env): Promise<Response> {
     return Response.json({ error: 'Invalid email address' }, { status: 400 });
   }
 
-  const { POSTMARK_SERVER_TOKEN: token, POSTMARK_FROM_EMAIL: fromEmail } = env;
-  if (!token || !fromEmail) {
-    return Response.json({ error: 'Email service not configured' }, { status: 500 });
+  const annualSpendLabel = body.annual_spend ? (SPEND_LABELS[body.annual_spend] ?? body.annual_spend) : '';
+  const emailError = await sendInternalEmail(env, {
+    firstName,
+    lastName,
+    email,
+    company,
+    phone: body.phone?.trim() || '—',
+    annualShippingSpend: annualSpendLabel || '—',
+    message: body.message?.trim() || '—',
+    referral: body.referral?.trim() || '—',
+    // Which site the lead came from. Add {{siteBrand}} to the Postmark
+    // InternalContactForm subject/body so the team can tell TruParcel apart.
+    siteBrand: env.SITE_BRAND ?? 'TruParcel',
+  });
+
+  // Store every submission in PigeonAI (Website → Contact submissions), whether or not the
+  // email went out, so a Postmark outage never loses a lead.
+  const stored = await forwardToPigeonAI(env, '/contact-submissions', {
+    formId: body.form_id?.trim() || undefined,
+    pagePath: body.page_path?.trim() || undefined,
+    firstName,
+    lastName,
+    email,
+    company,
+    phone: body.phone?.trim() || undefined,
+    annualSpend: body.annual_spend || undefined,
+    annualSpendLabel: annualSpendLabel || undefined,
+    message: body.message?.trim() || undefined,
+    referral: body.referral?.trim() || undefined,
+    country: countryOf(request),
+    userAgent: request.headers.get('user-agent') ?? undefined,
+    emailSent: emailError === null,
+    emailError: emailError ?? undefined,
+  });
+
+  // Only fail the visitor when the lead went nowhere at all.
+  if (emailError !== null && !stored.stored) {
+    return Response.json({ error: emailError }, { status: 500 });
   }
+  return Response.json({ ok: true });
+}
+
+/** Sends the team notification. Returns null on success, or the error message. */
+async function sendInternalEmail(env: Env, model: Record<string, string>): Promise<string | null> {
+  const { POSTMARK_SERVER_TOKEN: token, POSTMARK_FROM_EMAIL: fromEmail } = env;
+  if (!token || !fromEmail) return 'Email service not configured';
 
   const internalEmails = (env.POSTMARK_INTERNAL_EMAILS ?? '')
     .split(',')
     .map((e) => e.trim())
     .filter(Boolean);
+  if (internalEmails.length === 0) return 'No internal recipients configured';
 
-  if (internalEmails.length === 0) {
-    return Response.json({ error: 'No internal recipients configured' }, { status: 500 });
-  }
-
-  const annualSpendLabel = body.annual_spend ? (SPEND_LABELS[body.annual_spend] ?? body.annual_spend) : '';
   const submittedAt = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 
-  // Send internal notification. We intentionally omit ReplyTo: email to
-  // avoid accidental "reply all" messages to the customer during
-  // internal team discussion.
-  await postmarkRequest(token, '/email/withTemplate', {
-    From: fromEmail,
-    To: internalEmails.join(','),
-    TemplateAlias: 'InternalContactForm',
-    TemplateModel: {
-      firstName,
-      lastName,
-      email,
-      company,
-      phone: body.phone?.trim() || '—',
-      annualShippingSpend: annualSpendLabel || '—',
-      message: body.message?.trim() || '—',
-      referral: body.referral?.trim() || '—',
-      submittedAt,
-      // Which site the lead came from. Add {{siteBrand}} to the Postmark
-      // InternalContactForm subject/body so the team can tell TruParcel apart.
-      siteBrand: env.SITE_BRAND ?? 'TruParcel',
-    },
-  });
-
-  return Response.json({ ok: true });
+  try {
+    // Send internal notification. We intentionally omit ReplyTo: email to
+    // avoid accidental "reply all" messages to the customer during
+    // internal team discussion.
+    await postmarkRequest(token, '/email/withTemplate', {
+      From: fromEmail,
+      To: internalEmails.join(','),
+      TemplateAlias: 'InternalContactForm',
+      TemplateModel: { ...model, submittedAt },
+    });
+    return null;
+  } catch (err) {
+    return err instanceof Error ? err.message : String(err);
+  }
 }

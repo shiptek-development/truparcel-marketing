@@ -120,7 +120,7 @@ export default function ContactSection() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <ContactForm formId="shiprx-contact-home" />
+            <ContactForm formId="truparcel-contact-home" />
           </motion.div>
         </div>
       </div>

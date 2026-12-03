@@ -19,6 +19,14 @@ export interface Env {
   POSTMARK_INTERNAL_EMAILS: string;
   /** Site label passed to email templates (and PigeonAI) to tell brands apart. */
   SITE_BRAND?: string;
+  /** PigeonAI API origin for website intake (404s, contact forms). Defaults to https://api.pigeonai.net. */
+  PIGEONAI_API_BASE?: string;
+  /**
+   * Shared secret sent as X-Intake-Secret to PigeonAI's website-intake endpoints. Must match
+   * PigeonAI's `website.intake.secret` (same value the ShipRx Worker uses). Optional — when unset,
+   * nothing is stored in PigeonAI (emails still go out). Set with `wrangler secret put PIGEONAI_INTAKE_SECRET`.
+   */
+  PIGEONAI_INTAKE_SECRET?: string;
 }
 
 // Minimal HTMLRewriter typing — the runtime API is globally available on
