@@ -29,11 +29,22 @@
     // HTMLRewriter pass) closes the gap for good instead of special-casing "/".
     "run_worker_first": true
   },
+  // Served on the apex and www (www 301s to the apex in worker/index.ts). Custom domains
+  // create their DNS records automatically in the truparcel.com Cloudflare zone.
+  "routes": [
+    { "pattern": "truparcel.com", "custom_domain": true },
+    { "pattern": "www.truparcel.com", "custom_domain": true }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ],
   "vars": {
     "POSTMARK_FROM_EMAIL": "mike@shiprx.com",
+    // Who gets TruParcel lead notifications. Versioned here on purpose (not a secret) so the
+    // list is reviewable. TruParcel emails must never go to James — worker/api/contact.ts
+    // also drops EXCLUDED_RECIPIENTS from this list, so it can't be added back by accident.
+    // Do NOT also create a POSTMARK_INTERNAL_EMAILS secret: a secret and a var can't share a name.
+    "POSTMARK_INTERNAL_EMAILS": "mike@shiprx.com,todd@shiprx.com,jtello@shiprx.com",
     // Tells the ShipRx team which site a lead came from (Postmark template var).
     "SITE_BRAND": "TruParcel"
   }

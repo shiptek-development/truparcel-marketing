@@ -3,9 +3,10 @@ import { handleContact } from './api/contact';
 import type { Env, ExportedHandler, ExecutionContext } from './types';
 import pageMeta from './page-meta.json';
 
-// PLACEHOLDER until the TruParcel domain is moved to Cloudflare — update here,
-// in src/config/brand.ts, src/components/CanonicalTag.tsx and scripts/generate-page-meta.js.
+// Canonical origin — keep in sync with src/config/brand.ts, src/components/CanonicalTag.tsx,
+// scripts/generate-page-meta.js and index.html.
 const CANONICAL_BASE = 'https://truparcel.com';
+const CANONICAL_HOST = 'truparcel.com';
 
 interface PageMeta {
   title?: string;
@@ -131,6 +132,12 @@ function buildSchemaGraph(pageSchema: Record<string, unknown> | Record<string, u
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    // www → apex, keeping path and query, so there's one canonical host.
+    if (url.hostname === `www.${CANONICAL_HOST}`) {
+      url.hostname = CANONICAL_HOST;
+      return addSecurityHeaders(Response.redirect(url.toString(), 301));
+    }
 
     // Route API requests to handlers
     if (url.pathname === '/api/notify-404' && request.method === 'POST') {

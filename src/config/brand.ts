@@ -40,7 +40,6 @@ const truParcelConfig: BrandConfig = {
   iconPath: '/assets/truparcel-icon.png',
   email: 'info@shiprx.com',
   phone: '(844) 774-4779',
-  // PLACEHOLDER until the domain is moved to Cloudflare.
   domain: 'truparcel.com',
   headquarters: 'Minneapolis, MN',
   offices: ['Fullerton, CA', 'Minneapolis, MN', 'Boise, ID'],

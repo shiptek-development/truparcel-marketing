@@ -111,6 +111,17 @@ describe('TruParcel site-wide noindex', () => {
   });
 });
 
+// ── TruParcel lead emails never go to James ──────────────────────────────
+
+describe('TruParcel notification recipients', () => {
+  it('wrangler.jsonc recipients exclude James', () => {
+    const wrangler = readFileSync(resolve(REPO_ROOT, 'wrangler.jsonc'), 'utf8');
+    const line = wrangler.split('\n').find((l) => l.includes('"POSTMARK_INTERNAL_EMAILS"')) ?? '';
+    expect(line).toContain('@shiprx.com');
+    expect(line.toLowerCase()).not.toMatch(/\b(james|jim)@/);
+  });
+});
+
 // ── CTA canonical text ─────────────────────────────────────────────────────
 
 describe('CTA canonical text — Schedule a consultation (lowercase c)', () => {
