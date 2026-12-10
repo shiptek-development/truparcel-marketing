@@ -16,6 +16,12 @@ interface RequestBody {
   page_path?: string;
 }
 
+/**
+ * Never send TruParcel notifications to these addresses, whatever POSTMARK_INTERNAL_EMAILS says
+ * (team decision, 2026-12). Compared lowercased.
+ */
+export const EXCLUDED_RECIPIENTS: readonly string[] = ['james@shiprx.com', 'jim@shiprx.com'];
+
 const SPEND_LABELS: Record<string, string> = {
   '500k_1m': '$500K – $1M',
   '1m_5m': '$1M – $5M',
@@ -117,7 +123,8 @@ async function sendInternalEmail(env: Env, model: Record<string, string>): Promi
   const internalEmails = (env.POSTMARK_INTERNAL_EMAILS ?? '')
     .split(',')
     .map((e) => e.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((e) => !EXCLUDED_RECIPIENTS.includes(e.toLowerCase()));
   if (internalEmails.length === 0) return 'No internal recipients configured';
 
   const submittedAt = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';

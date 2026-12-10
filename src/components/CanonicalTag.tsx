@@ -5,7 +5,7 @@ const CANONICAL_BASE = "https://truparcel.com";
 
 /**
  * Injects and updates a <link rel="canonical"> tag on every route change.
- * Always points to the TruParcel domain (placeholder until DNS moves) regardless of which host is serving the page.
+ * Always points to truparcel.com regardless of which host is serving the page.
  */
 export function CanonicalTag() {
   const { pathname } = useLocation();

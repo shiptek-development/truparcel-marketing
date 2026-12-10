@@ -21,10 +21,13 @@ repo and still describes how the code works; brand/copy rules are overridden by 
    Cloudflare (it will mostly report "Excluded by noindex"; GA4 + Clarity are the real measurement).
 3. **Never deploy over ShipRx.** The Worker is named `truparcel-marketing` in `wrangler.jsonc`. CI deploys
    only when the repo variable `DEPLOY_ENABLED=true` is set.
-4. **Domain is a placeholder** (`truparcel.com`) until DNS moves to Cloudflare. Update it in
-   `src/config/brand.ts`, `src/components/CanonicalTag.tsx`, `worker/index.ts` (`CANONICAL_BASE`),
-   `scripts/generate-page-meta.js` (`SITE_URL`/`ORG_ID`) and `index.html`.
-5. **Lead source.** Contact submissions and 404s go to PigeonAI website-intake (`worker/api/pigeonai.ts`), which
+4. **Domain: `truparcel.com`** (DNS on Cloudflare since 2026-12). The Worker is bound to the apex and `www`
+   as custom domains in `wrangler.jsonc`; `www` 301s to the apex. The canonical origin also appears in
+   `src/config/brand.ts`, `src/components/CanonicalTag.tsx`, `scripts/generate-page-meta.js` and `index.html`.
+5. **Lead emails never go to James.** Recipients are the `POSTMARK_INTERNAL_EMAILS` var in `wrangler.jsonc`
+   (Mike, Todd, Josue), and `worker/api/contact.ts` drops `EXCLUDED_RECIPIENTS` (`james@` / `jim@shiprx.com`)
+   even if someone adds them back. Guarded by tests. Don't create a `POSTMARK_INTERNAL_EMAILS` secret.
+6. **Lead source.** Contact submissions and 404s go to PigeonAI website-intake (`worker/api/pigeonai.ts`), which
    stamps every record `site: 'truparcel'`; the careers form sends `site=truparcel` too. The contact form also
    passes `siteBrand` (from the `SITE_BRAND` Worker var) to the Postmark `InternalContactForm` template.
    Form ids are `truparcel-*` (ShipRx's are `shiprx-*`). Requires PigeonAI with the `site` field

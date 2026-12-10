@@ -178,6 +178,15 @@ describe('handleContact — Postmark request shape', () => {
     expect(calls[0].body.ReplyTo).toBeUndefined();
   });
 
+  it('never emails James, even if he is in POSTMARK_INTERNAL_EMAILS', async () => {
+    const { calls } = stubFetch();
+    await handleContact(
+      postJson(VALID_BODY),
+      makeEnv({ POSTMARK_INTERNAL_EMAILS: 'a@shiprx.com, James@ShipRx.com, jim@shiprx.com, b@shiprx.com' }),
+    );
+    expect(calls[0].body).toMatchObject({ To: 'a@shiprx.com,b@shiprx.com' });
+  });
+
   it('sends the template model the InternalContactForm template expects', async () => {
     const { calls } = stubFetch();
     await handleContact(postJson(VALID_BODY), makeEnv());

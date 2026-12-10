@@ -11,8 +11,10 @@ _Started 2026-12-02._
 - [ ] **Button / link contrast.** White text on TruParcel Blue `#0F9ED9` is ~3:1; the brand guide
       allows it only for large bold text, and blue as small text on white fails too. Options: a
       darker blue for buttons + small text, or larger/bolder button labels. Fold into the copy pass.
-- [ ] **Savings calculator** — left out for now. Bring back? (It posts to PigeonAI, so it would
-      need the site marker below.)
+- [ ] **Savings calculator** — left out for now. Bring back? It posts to PigeonAI (site marker is
+      ready) and emails the visitor their estimate, so it would need a TruParcel sender address
+      verified in Postmark — a shiprx.com sender would give the test away. (Internal lead emails
+      can keep the shiprx.com sender; visitors never see them.)
 - [ ] **Contact email shown on the site** is `info@shiprx.com`, which reveals the ShipRx link.
       Keep it, or set up a TruParcel address that forwards to the same inbox?
 - [ ] **Social profiles** — none linked yet (`brand.ts`). Create TruParcel ones, or stay without?
@@ -26,14 +28,15 @@ _Started 2026-12-02._
 ## Do
 
 ### Launch / infrastructure
-- [ ] Move the domain to Cloudflare, then replace the `truparcel.com` placeholder (5 places — see
-      `CLAUDE.md` hard rule 4).
+- [x] Domain on Cloudflare; Worker bound to `truparcel.com` + `www` (www → apex 301).
+- [x] Lead notifications exclude James (`wrangler.jsonc` recipients + code guard).
 - [ ] Search Console: add a **domain property** verified by DNS (expect mostly "Excluded by noindex").
 - [ ] GA4: create the TruParcel property and add its tag inside GTM `GTM-5ZF2M3V9`.
 - [ ] Clarity: create a TruParcel project; set repo variable `VITE_CLARITY_ID`.
-- [ ] Cloudflare/GitHub setup: Worker secrets `POSTMARK_SERVER_TOKEN`, `POSTMARK_INTERNAL_EMAILS`;
-      repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; then `DEPLOY_ENABLED=true`.
-- [ ] First deploy to the `*.workers.dev` preview; check live that every response has
+- [ ] Cloudflare/GitHub setup: repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (token must
+      cover the truparcel.com zone for custom domains); then `DEPLOY_ENABLED=true`. After the first deploy,
+      Worker secrets `POSTMARK_SERVER_TOKEN` and `PIGEONAI_INTAKE_SECRET` (recipients are a var, not a secret).
+- [ ] First deploy; check live on truparcel.com that every response has
       `X-Robots-Tag: noindex` and the contact form reaches the ShipRx inboxes.
 - [ ] Postmark: add `{{siteBrand}}` to the `InternalContactForm` template subject so TruParcel
       leads are distinguishable (the Worker already sends it).
