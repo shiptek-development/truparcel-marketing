@@ -13,7 +13,7 @@
  * session is a fresh attribution event, not stale data from last week.
  */
 
-const STORAGE_KEY = 'shiprx_attribution';
+const STORAGE_KEY = 'truparcel_attribution';
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 type UtmKey = (typeof UTM_KEYS)[number];

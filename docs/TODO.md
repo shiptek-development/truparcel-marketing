@@ -15,8 +15,9 @@ _Started 2026-12-02._
       ready) and emails the visitor their estimate, so it would need a TruParcel sender address
       verified in Postmark — a shiprx.com sender would give the test away. (Internal lead emails
       can keep the shiprx.com sender; visitors never see them.)
-- [ ] **Contact email shown on the site** is `info@shiprx.com`, which reveals the ShipRx link.
-      Keep it, or set up a TruParcel address that forwards to the same inbox?
+- [x] Site shows `info@truparcel.com` / `careers@truparcel.com` (guarded by a test).
+- [ ] Make `info@` and `careers@truparcel.com` actually receive mail (e.g. Cloudflare Email Routing
+      → the ShipRx inboxes).
 - [ ] **Social profiles** — none linked yet (`brand.ts`). Create TruParcel ones, or stay without?
 - [ ] **Proof on the site** — the guide only allows verified results. Confirm the 20–30% / $1B+ /
       100% stats, client logo strip, testimonials and case studies are approved for TruParcel.
@@ -24,6 +25,11 @@ _Started 2026-12-02._
       website-intake (contact/404/calculator → PigeonAI), 404 digest instead of per-hit emails,
       `/report/gri/latest` link, `/meet-now` → Calendly, Pages-preview cleanup CI.
 - [ ] **Alternate logo** Todd mentioned — revisit later; using the original for now.
+
+- [ ] **Calendly link** is still Mike's ShipRx one (`calendly.com/mike-shiprx`, set in
+      `src/config/brand.ts` → `calendlyUrl`). New TruParcel event/slug, or hide the booking button?
+- [ ] **GRI report PDFs** are ShipRx-branded (file names and contents). Wait for Todd's TruParcel
+      version, or hide the downloads until then?
 
 ## Do
 

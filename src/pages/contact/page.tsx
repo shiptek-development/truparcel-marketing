@@ -3,12 +3,13 @@ import { motion, useInView } from 'framer-motion';
 import NavBar from '../home/components/NavBar';
 import Footer from '../home/components/Footer';
 import ContactForm from './components/ContactForm';
+import { brand } from '@/config/brand';
 
-const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || 'https://calendly.com/mike-shiprx';
+const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || brand.calendlyUrl;
 
 const CONTACT_INFO = [
   { icon: 'ri-phone-line', label: 'Phone', value: '(844) 774-4779', href: 'tel:8447744779' },
-  { icon: 'ri-mail-line', label: 'Email', value: 'info@shiprx.com', href: 'mailto:info@shiprx.com' },
+  { icon: 'ri-mail-line', label: 'Email', value: brand.email, href: `mailto:${brand.email}` },
   { icon: 'ri-map-pin-line', label: 'Headquarters', value: 'Minneapolis, MN', href: null },
 ];
 

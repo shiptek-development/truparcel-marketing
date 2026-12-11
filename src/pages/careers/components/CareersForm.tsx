@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent, type ChangeEvent, useRef } from 'react';
 import { getAttribution, formatAttribution } from '@/lib/attribution.ts';
+import { brand } from '@/config/brand';
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? 'https://api.pigeonai.net';
 export const CAREERS_ENDPOINT = `${API_BASE}/api/public/careers/applications`;
@@ -242,7 +243,7 @@ export default function CareersForm({ formId = 'truparcel-careers-talent' }: Car
       {status === 'error' && (
         <p className="mt-6 text-sm text-red-500 flex items-center gap-2">
           <i className="ri-error-warning-line" />
-          Something went wrong. Please try again or email us at careers@shiprx.com.
+          Something went wrong. Please try again or email us at {brand.careersEmail}.
         </p>
       )}
 
