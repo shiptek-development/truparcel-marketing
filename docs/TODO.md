@@ -71,10 +71,12 @@ _Started 2026-12-02._
 - [ ] GRI report PDFs are ShipRx-branded — TruParcel version (Todd) or remove the downloads.
 - [ ] Imagery: guide says avoid trucks/boxes/tracking visuals — review the hero (conveyor + boxes)
       and check `*-why-us` and other images for ShipRx branding.
-- [ ] Trim the 4 page titles over 60 chars (`npm run page-meta` lists them).
+- [x] Trimmed the 4 page titles over 60 chars.
 - [ ] Replace the inherited ShipRx voice/messaging docs in `docs/brand/` with TruParcel versions.
 
 ### Cleanup
-- [ ] Prune unused images in `public/img` (~93 MB, mostly from the ShipRx blog).
-- [ ] Trim ShipRx-only sections from `CLAUDE.md` (blog, CMS, newsletter, A/B history).
-- [ ] Remove blog-only fields left in `worker/index.ts` (`relatedPosts`, `olderPost`, `newerPost`).
+- [x] Pruned ~100 MB of unreferenced images (ShipRx blog art). Kept `public/assets/pdfs` (GRI decision pending).
+- [x] Trimmed ShipRx-only sections from `CLAUDE.md` (blog, CMS, newsletter, A/B history, sitemap/RSS).
+- [x] Removed blog code from the Worker, page-meta generator and Vite config (and the `gray-matter` dependency).
+- [ ] Team photos in `public/assets` are 12–16 MB PNGs each (~3.5 MB after the build optimizer) — resize
+      to display size / WebP so the About page loads fast.

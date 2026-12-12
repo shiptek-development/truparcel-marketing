@@ -20,7 +20,7 @@ const BREADCRUMB_SCHEMA = {
 const COLLECTION_PAGE_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Client Case Studies — Real Savings. Real Businesses.',
+  name: 'Client Case Studies — Real Shipping Savings',
   description:
     'See how TruParcel has helped companies across industries reduce parcel shipping costs through contract negotiation, refund auditing, and shipping strategy — with real savings figures.',
   url: 'https://truparcel.com/resources/case-studies',
@@ -41,7 +41,7 @@ export default function CaseStudiesPage() {
 
   return (
     <div className="overflow-x-hidden bg-white" style={{ scrollBehavior: 'smooth' }}>
-      <title>Client Case Studies — Real Savings. Real Businesses. | TruParcel</title>
+      <title>Client Case Studies — Real Shipping Savings | TruParcel</title>
       <meta
         name="description"
         content="See how TruParcel has helped companies across industries reduce parcel shipping costs through contract negotiation, refund auditing, and shipping strategy — with real savings figures."
@@ -51,7 +51,7 @@ export default function CaseStudiesPage() {
         content="parcel shipping cost reduction, carrier contract negotiation results, TruParcel case studies, shipping audit savings, logistics optimization results"
       />
       <meta name="last-modified" content="2026-03-01" />
-      <meta property="og:title" content="Client Case Studies — Real Savings. Real Businesses. | TruParcel" />
+      <meta property="og:title" content="Client Case Studies — Real Shipping Savings | TruParcel" />
       <meta
         property="og:description"
         content="Real savings figures from real TruParcel engagements — contract negotiation, parcel auditing, and shipping strategy across multiple industries."

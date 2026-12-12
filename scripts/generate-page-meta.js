@@ -10,7 +10,6 @@
  * Sources:
  *   - STATIC_META below for known routes. Must be kept in sync with each
  *     page component's intended title/description.
- *   - content/blog/*.md frontmatter for blog posts.
  *
  * Length rules (applied at generation time so the worker bundle is final):
  *   - Title: target ≤ 60 chars (Google SERP cutoff). If `body + " | TruParcel"`
@@ -24,15 +23,12 @@
  * Manual: `npm run page-meta`.
  */
 
-import { existsSync } from 'node:fs';
-import matter from 'gray-matter';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const BLOG_DIR = join(ROOT, 'content/blog');
 const OUTPUT = join(ROOT, 'worker/page-meta.json');
 
 const BRAND_SUFFIX = ' | TruParcel';
@@ -172,7 +168,7 @@ const STATIC_META = {
     },
   },
   '/contact': {
-    title: 'Contact TruParcel — Schedule a Free Spend Analysis',
+    title: 'Contact Us — Schedule a Free Spend Analysis',
     h1: 'Get in Touch with Our Logistics Experts',
     description:
       'Get in touch with TruParcel. Schedule a free parcel spend analysis and we get back within one business day. No commitment, no upfront cost.',
@@ -238,7 +234,7 @@ const STATIC_META = {
     ],
   },
   '/services/rate-negotiation': {
-    title: 'Parcel Rate Negotiation — Lower Your Shipping Costs',
+    title: 'Parcel Rate Negotiation — Lower Shipping Costs',
     h1: 'Level the Playing Field in Carrier Negotiations',
     description:
       "Carriers negotiate daily; most shippers don't. TruParcel equips you with market benchmarks and a clear plan, so you can save 20–30% on average. No upfront cost.",
@@ -453,7 +449,7 @@ const STATIC_META = {
     ],
   },
   '/resources/carrier-guides/freight': {
-    title: 'Freight Guide — LTL Accessorials, Billing & Claims',
+    title: 'Freight Guide — Accessorials, Billing & Claims',
     h1: 'The Freight Guide for Business Shippers',
     description:
       'Complete freight guide for business shippers — LTL accessorial charges, billing errors, Carmack Amendment claims, tariff pricing, and FAK provisions.',
@@ -482,7 +478,7 @@ const STATIC_META = {
     ],
   },
   '/resources/case-studies': {
-    title: 'Client Case Studies — Real Savings, Real Businesses',
+    title: 'Client Case Studies — Real Shipping Savings',
     h1: 'Client Case Studies & Results',
     description:
       'Real TruParcel client case studies — see how businesses saved 20-30% on parcel shipping through contract analysis, audits, and negotiation.',
@@ -546,12 +542,10 @@ const STATIC_META = {
   },
 };
 
-const DATE_PREFIX = /^(\d{4}-\d{2}-\d{2})-(.+)$/;
-
 // Append the brand suffix only if the result still fits within TITLE_MAX.
 // If it doesn't fit, we still want the title to be different from the H1,
 // so we try a shorter suffix or just return the body (which should be
-// distinct from the H1 defined in STATIC_META or derived from blog title).
+// distinct from the H1 defined in STATIC_META).
 function withBrand(body) {
   if (body.endsWith(BRAND_SUFFIX)) return body;
   const full = `${body}${BRAND_SUFFIX}`;
@@ -587,118 +581,7 @@ function trimDesc(desc) {
   return `${base.replace(/[\s,;:—–-]+$/, '')}…`;
 }
 
-async function getBlogMeta() {
-  // TruParcel: no blog on this site — skip when content/blog is absent.
-  if (!existsSync(BLOG_DIR)) return {};
-  const files = await readdir(BLOG_DIR);
-  const today = new Date().toISOString().substring(0, 10);
-
-  // First pass: lightweight parse of every post so we can compute each
-  // post's related-posts list before building the full manifest entries
-  // below. Mirrors the relatedPosts logic in src/pages/blog/post/page.tsx
-  // (same category, most recent first, excluding itself) so the worker's
-  // static pre-hydration fallback links match what the hydrated page
-  // actually renders. Only already-published posts (date <= today) are
-  // considered, so we never inject a static link to a post that 404s on
-  // the live site (see the date-gating rule in src/lib/blog.ts).
-  const records = [];
-  for (const filename of files) {
-    if (!filename.endsWith('.md') || filename === 'TEMPLATE.md') continue;
-
-    const name = filename.slice(0, -3);
-    const m = DATE_PREFIX.exec(name);
-    const slug = m ? m[2] : name;
-
-    const raw = await readFile(join(BLOG_DIR, filename), 'utf8');
-    const { data } = matter(raw);
-
-    const title = data?.title ? String(data.title).trim() : '';
-    const category = data?.category ? String(data.category).trim() : undefined;
-    const rawDate = data?.date ? String(data.date).substring(0, 10) : (m ? m[1] : '2020-01-01');
-
-    records.push({ filename, slug, m, title, category, rawDate, data });
-  }
-
-  const publishedSummaries = records
-    .filter((r) => r.rawDate <= today && r.title)
-    .map((r) => ({ slug: r.slug, title: r.title, category: r.category, date: r.rawDate }))
-    .sort((a, b) => b.date.localeCompare(a.date));
-
-  function relatedPostsFor(slug, category) {
-    if (!category) return undefined;
-    const related = publishedSummaries
-      .filter((p) => p.slug !== slug && p.category === category)
-      .slice(0, 3)
-      .map((p) => ({ slug: p.slug, title: p.title }));
-    return related.length > 0 ? related : undefined;
-  }
-
-  // Chronological neighbors, independent of category. relatedPostsFor()
-  // above always surfaces the same top-3-per-category posts to every post
-  // in that category, so only ~3-4 posts per category ever pick up a
-  // second inbound link from it (confirmed via SE Ranking audit: 214/257
-  // pages still flagged "one inbound internal link" after relatedPosts
-  // shipped). Older/newer-by-date neighbors give every post exactly one
-  // more inbound link regardless of category or how far back it sits.
-  // publishedSummaries is sorted newest-first, so index-1 is newer and
-  // index+1 is older. Mirrors the same neighbor lookup in
-  // src/pages/blog/post/page.tsx.
-  function adjacentPostsFor(slug) {
-    const index = publishedSummaries.findIndex((p) => p.slug === slug);
-    if (index === -1) return {};
-    const newer = index > 0 ? publishedSummaries[index - 1] : undefined;
-    const older = index < publishedSummaries.length - 1 ? publishedSummaries[index + 1] : undefined;
-    return {
-      newerPost: newer ? { slug: newer.slug, title: newer.title } : undefined,
-      olderPost: older ? { slug: older.slug, title: older.title } : undefined,
-    };
-  }
-
-  const out = {};
-  for (const { slug, m, title, category, data } of records) {
-    const seoTitle = data?.seo_title ? String(data.seo_title).trim() : '';
-    // The crawler-facing <title> prefers seo_title (keyword-optimized); the
-    // human-readable title remains the visible H1 and the Article headline.
-    const metaTitle = seoTitle || title;
-    const description = data?.description ? String(data.description).trim() : '';
-    const author = data?.author ? String(data.author).trim() : 'TruParcel Team';
-    const date = data?.date ? new Date(data.date).toISOString() : (m ? new Date(m[1]).toISOString() : undefined);
-    const img = data?.img ? String(data.img).trim() : undefined;
-    const heroImage = img ? (img.startsWith('http') ? img : `${SITE_URL}${img}`) : undefined;
-
-    if (title || description) {
-      const { newerPost, olderPost } = adjacentPostsFor(slug);
-      out[`/blog/${slug}`] = {
-        title: metaTitle ? withBrand(metaTitle) : undefined,
-        h1: title || undefined,
-        description: description ? trimDesc(description) : undefined,
-        heroImage,
-        relatedPosts: relatedPostsFor(slug, category),
-        newerPost,
-        olderPost,
-        schema: {
-          '@type': 'Article',
-          '@id': `${SITE_URL}/blog/${slug}#article`,
-          url: `${SITE_URL}/blog/${slug}`,
-          headline: title,
-          datePublished: date,
-          author: { '@type': 'Person', name: author },
-          publisher: { '@id': ORG_ID },
-          ...(category ? { articleSection: category } : {}),
-          breadcrumb: breadcrumbs([
-            { name: 'Home', url: '/' },
-            { name: 'Blog', url: '/blog' },
-            { name: title },
-          ]),
-        },
-      };
-    }
-  }
-  return out;
-}
-
 async function main() {
-  const blogMeta = await getBlogMeta();
   const staticMeta = {};
   for (const [path, { title, h1, description, schema, heroImage }] of Object.entries(STATIC_META)) {
     staticMeta[path] = {
@@ -710,7 +593,7 @@ async function main() {
     };
   }
 
-  const all = { ...staticMeta, ...blogMeta };
+  const all = staticMeta;
 
   // Strip undefined fields and sort keys for stable diffs.
   const cleaned = Object.fromEntries(
@@ -726,11 +609,7 @@ async function main() {
 
   // Report findings.
   const total = Object.keys(cleaned).length;
-  const staticCount = Object.keys(staticMeta).length;
-  const blogCount = Object.keys(blogMeta).length;
-  console.log(
-    `✓ wrote ${OUTPUT.replace(ROOT + '/', '')} — ${total} entries (${staticCount} static, ${blogCount} blog)`,
-  );
+  console.log(`✓ wrote ${OUTPUT.replace(ROOT + '/', '')} — ${total} entries`);
 
   const longTitles = Object.entries(cleaned).filter(([, v]) => v.title && v.title.length > TITLE_MAX);
   const longDescs = Object.entries(cleaned).filter(

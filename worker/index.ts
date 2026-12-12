@@ -15,17 +15,6 @@ interface PageMeta {
   // Absolute URL of the page's hero image, used for og:image and twitter:image
   // (and preloaded for LCP). Falls back to the TruParcel logo when omitted.
   heroImage?: string;
-  // Up to 3 same-category posts, used to inject static pre-hydration
-  // links into blog post pages (see the #root handler below) — mirrors
-  // the relatedPosts logic in src/pages/blog/post/page.tsx.
-  relatedPosts?: { slug: string; title: string }[];
-  // Chronological neighbors (any category), also injected pre-hydration —
-  // mirrors the older/newer post lookup in src/pages/blog/post/page.tsx.
-  // Unlike relatedPosts (which always surfaces the same top-3-per-category
-  // posts to everyone), these give every post exactly one more inbound
-  // link regardless of category or recency.
-  newerPost?: { slug: string; title: string };
-  olderPost?: { slug: string; title: string };
   // page-type-specific JSON-LD (AboutPage, Service, Article, etc.). The
   // Organization (ORG below) is always prepended to the @graph.
   // May be a single schema object or an array of schema objects (e.g. Service + FAQPage).

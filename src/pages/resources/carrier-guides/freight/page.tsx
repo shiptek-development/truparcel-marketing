@@ -19,7 +19,7 @@ import PageFooterCta from './components/PageFooterCta';
 export default function FreightGuidePage() {
   return (
     <div className="overflow-x-hidden">
-      <title>Freight Guide — LTL Accessorials, Billing &amp; Claims | TruParcel</title>
+      <title>Freight Guide — Accessorials, Billing &amp; Claims | TruParcel</title>
       <meta
         name="description"
         content="Complete freight guide for business shippers — LTL accessorial charges, billing errors, Carmack Amendment claims, tariff pricing, and FAK provisions."
