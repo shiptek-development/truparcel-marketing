@@ -80,7 +80,7 @@
     }
   },
   "/contact": {
-    "title": "Contact TruParcel — Schedule a Free Spend Analysis | TruParcel",
+    "title": "Contact Us — Schedule a Free Spend Analysis | TruParcel",
     "h1": "Get in Touch with Our Logistics Experts",
     "description": "Get in touch with TruParcel. Schedule a free parcel spend analysis and we get back within one business day. No commitment, no upfront cost.",
     "schema": {
@@ -317,7 +317,7 @@
     ]
   },
   "/resources/carrier-guides/freight": {
-    "title": "Freight Guide — LTL Accessorials, Billing & Claims | TruParcel",
+    "title": "Freight Guide — Accessorials, Billing & Claims | TruParcel",
     "h1": "The Freight Guide for Business Shippers",
     "description": "Complete freight guide for business shippers — LTL accessorial charges, billing errors, Carmack Amendment claims, tariff pricing, and FAK provisions.",
     "schema": [
@@ -653,7 +653,7 @@
     ]
   },
   "/resources/case-studies": {
-    "title": "Client Case Studies — Real Savings, Real Businesses | TruParcel",
+    "title": "Client Case Studies — Real Shipping Savings | TruParcel",
     "h1": "Client Case Studies & Results",
     "description": "Real TruParcel client case studies — see how businesses saved 20-30% on parcel shipping through contract analysis, audits, and negotiation.",
     "schema": {
@@ -887,7 +887,7 @@
     ]
   },
   "/services/rate-negotiation": {
-    "title": "Parcel Rate Negotiation — Lower Your Shipping Costs | TruParcel",
+    "title": "Parcel Rate Negotiation — Lower Shipping Costs | TruParcel",
     "h1": "Level the Playing Field in Carrier Negotiations",
     "description": "Carriers negotiate daily; most shippers don't. TruParcel equips you with market benchmarks and a clear plan, so you can save 20–30% on average.",
     "heroImage": "https://truparcel.com/assets/images/rate-negotiation-hero-001-36.webp",
