@@ -111,6 +111,33 @@ describe('TruParcel site-wide noindex', () => {
   });
 });
 
+// ── Nothing a visitor sees says ShipRx ────────────────────────────────────
+// TruParcel is a brand test: no visitor-facing ShipRx address or link. Internal
+// plumbing (Postmark sender/recipients in wrangler.jsonc, PigeonAI) is exempt.
+// Known exception still open in docs/TODO.md: the ShipRx-branded GRI PDFs.
+
+describe('TruParcel visitor-facing text never says ShipRx', () => {
+  // Open items in docs/TODO.md — remove each once it's replaced.
+  const ALLOWED = [/ShipRx-GRI-Report\.pdf/, /calendly\.com\/mike-shiprx/];
+
+  function files(dir: string): string[] {
+    return readdirSync(resolve(REPO_ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? files(`${dir}/${e.name}`) : /\.(tsx?|html)$/.test(e.name) && !/\.test\./.test(e.name) ? [`${dir}/${e.name}`] : [],
+    );
+  }
+
+  it('no @shiprx.com address or shiprx link in src/ or index.html (comments aside)', () => {
+    const offenders: string[] = [];
+    for (const f of [...files('src'), 'index.html']) {
+      readFileSync(resolve(REPO_ROOT, f), 'utf8').split('\n').forEach((line, i) => {
+        const code = line.replace(/(?<!:)\/\/.*$|\/\*.*?\*\/|<!--.*$|^\s*\*.*$/g, '');
+        if (/shiprx/i.test(code) && !ALLOWED.some((re) => re.test(code))) offenders.push(`${f}:${i + 1}: ${line.trim()}`);
+      });
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
 // ── TruParcel lead emails never go to James ──────────────────────────────
 
 describe('TruParcel notification recipients', () => {

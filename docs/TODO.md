@@ -15,8 +15,9 @@ _Started 2026-12-02._
       ready) and emails the visitor their estimate, so it would need a TruParcel sender address
       verified in Postmark — a shiprx.com sender would give the test away. (Internal lead emails
       can keep the shiprx.com sender; visitors never see them.)
-- [ ] **Contact email shown on the site** is `info@shiprx.com`, which reveals the ShipRx link.
-      Keep it, or set up a TruParcel address that forwards to the same inbox?
+- [x] Site shows `info@truparcel.com` / `careers@truparcel.com` (guarded by a test).
+- [ ] Make `info@` and `careers@truparcel.com` actually receive mail (e.g. Cloudflare Email Routing
+      → the ShipRx inboxes).
 - [ ] **Social profiles** — none linked yet (`brand.ts`). Create TruParcel ones, or stay without?
 - [ ] **Proof on the site** — the guide only allows verified results. Confirm the 20–30% / $1B+ /
       100% stats, client logo strip, testimonials and case studies are approved for TruParcel.
@@ -24,6 +25,11 @@ _Started 2026-12-02._
       website-intake (contact/404/calculator → PigeonAI), 404 digest instead of per-hit emails,
       `/report/gri/latest` link, `/meet-now` → Calendly, Pages-preview cleanup CI.
 - [ ] **Alternate logo** Todd mentioned — revisit later; using the original for now.
+
+- [ ] **Calendly link** is still Mike's ShipRx one (`calendly.com/mike-shiprx`, set in
+      `src/config/brand.ts` → `calendlyUrl`). New TruParcel event/slug, or hide the booking button?
+- [ ] **GRI report PDFs** are ShipRx-branded (file names and contents). Wait for Todd's TruParcel
+      version, or hide the downloads until then?
 
 ## Do
 
@@ -33,11 +39,12 @@ _Started 2026-12-02._
 - [ ] Search Console: add a **domain property** verified by DNS (expect mostly "Excluded by noindex").
 - [ ] GA4: create the TruParcel property and add its tag inside GTM `GTM-5ZF2M3V9`.
 - [ ] Clarity: create a TruParcel project; set repo variable `VITE_CLARITY_ID`.
-- [ ] Cloudflare/GitHub setup: repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (token must
-      cover the truparcel.com zone for custom domains); then `DEPLOY_ENABLED=true`. After the first deploy,
-      Worker secrets `POSTMARK_SERVER_TOKEN` and `PIGEONAI_INTAKE_SECRET` (recipients are a var, not a secret).
-- [ ] First deploy; check live on truparcel.com that every response has
-      `X-Robots-Tag: noindex` and the contact form reaches the ShipRx inboxes.
+- [x] Cloudflare/GitHub setup: repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+      `DEPLOY_ENABLED=true`; Worker secrets `POSTMARK_SERVER_TOKEN` and `PIGEONAI_INTAKE_SECRET`
+      (all set 2026-12-12; recipients are a var, not a secret).
+- [x] First deploy — live on truparcel.com.
+- [ ] Verify live: every response has `X-Robots-Tag: noindex`, and a test contact submission reaches
+      the inboxes (not James) and shows in PigeonAI as `site: truparcel`.
 - [ ] Postmark: add `{{siteBrand}}` to the `InternalContactForm` template subject so TruParcel
       leads are distinguishable (the Worker already sends it).
 
@@ -46,12 +53,10 @@ _Started 2026-12-02._
       per-site rollups and digest (shiptek-pigeonai `feat/website-site-marker`).
 - [x] This site: contact + 404 intake ported from ShipRx, stamped `site: truparcel`; careers form
       sends `site=truparcel`; form ids renamed `truparcel-*`.
-- [ ] Merge + deploy the PigeonAI change **before** TruParcel goes live (older PigeonAI files
-      TruParcel records as ShipRx).
-- [ ] Set Worker secret `PIGEONAI_INTAKE_SECRET` (same value as the ShipRx Worker).
-- [ ] PigeonAI CORS: add the real TruParcel domain (+ `www`, + the workers.dev preview) to
-      `ApplicationSecurity.createCorsConfiguration()` — until then the careers form, which posts
-      from the browser, is blocked. (Contact + 404s go server-to-server and are unaffected.)
+- [ ] Confirm the PigeonAI `site` change (shiptek-pigeonai PR #50) is deployed to production — older
+      PigeonAI files TruParcel records as ShipRx.
+- [x] Worker secret `PIGEONAI_INTAKE_SECRET` set (same value as the ShipRx Worker).
+- [x] PigeonAI CORS allows truparcel.com (shiptek-pigeonai PR #53) — careers form can post from the browser.
 - [ ] PigeonAI UI: add a Site column/filter in the Website section and Career Manager (API supports
       `site=` already).
 - [ ] ShipRx site needs no change (blank `site` defaults to `shiprx`); optionally send it explicitly.

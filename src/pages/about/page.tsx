@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import NavBar from '../home/components/NavBar';
 import Footer from '../home/components/Footer';
+import { brand } from '@/config/brand';
 
 const TEAM = [
   {
@@ -129,7 +130,7 @@ const SCHEMA_ORG = {
         '@type': 'ContactPoint',
         contactType: 'customer service',
         telephone: '+1-844-774-4779',
-        email: 'info@shiprx.com',
+        email: brand.email,
         areaServed: 'US',
       },
       description:

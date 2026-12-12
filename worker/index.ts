@@ -60,7 +60,7 @@ const ORG = {
     '@type': 'ContactPoint',
     contactType: 'customer service',
     telephone: '+1-844-774-4779',
-    email: 'info@shiprx.com',
+    email: 'info@truparcel.com',
     areaServed: 'US',
   },
 };

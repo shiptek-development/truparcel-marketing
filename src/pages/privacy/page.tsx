@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import NavBar from '../home/components/NavBar';
 import Footer from '../home/components/Footer';
+import { brand } from '@/config/brand';
 
 export default function PrivacyPage() {
   return (
@@ -160,7 +161,7 @@ export default function PrivacyPage() {
             <br />
             <a href="tel:8447744779">844-774-4779</a>
             <br />
-            <a href="mailto:info@shiprx.com">info@shiprx.com</a>
+            <a href={`mailto:${brand.email}`}>{brand.email}</a>
           </p>
 
           <p>Thank you for trusting TruParcel with your information.</p>

@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import ContactForm from '../../contact/components/ContactForm';
+import { brand } from '@/config/brand';
 
-const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || 'https://calendly.com/mike-shiprx';
+const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || brand.calendlyUrl;
 
 const CONTACT_INFO = [
   { icon: 'ri-phone-line', label: 'PHONE', value: '(844) 774-4779' },
-  { icon: 'ri-mail-line', label: 'EMAIL', value: 'info@shiprx.com' },
+  { icon: 'ri-mail-line', label: 'EMAIL', value: brand.email },
   { icon: 'ri-map-pin-line', label: 'HEADQUARTERS', value: 'Minneapolis, MN' },
 ];
 
