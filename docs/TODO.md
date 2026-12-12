@@ -78,5 +78,6 @@ _Started 2026-12-02._
 - [x] Pruned ~100 MB of unreferenced images (ShipRx blog art). Kept `public/assets/pdfs` (GRI decision pending).
 - [x] Trimmed ShipRx-only sections from `CLAUDE.md` (blog, CMS, newsletter, A/B history, sitemap/RSS).
 - [x] Removed blog code from the Worker, page-meta generator and Vite config (and the `gray-matter` dependency).
-- [ ] Team photos in `public/assets` are 12–16 MB PNGs each (~3.5 MB after the build optimizer) — resize
-      to display size / WebP so the About page loads fast.
+- [x] Team photos resized from 12–16 MB PNGs to ~40 KB 800px JPGs; removed ~11 MB of unused JPG/PNG
+      originals sitting next to the WebPs the pages use.
+- [ ] Team photo grid on `/about` is commented out — photos only feed the Person schema. Show it, or leave it?

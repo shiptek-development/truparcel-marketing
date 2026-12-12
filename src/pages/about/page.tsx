@@ -12,7 +12,7 @@ const TEAM = [
     bio: 'James has spent more than 30 years in the parcel and supply chain industry — long enough to have negotiated contracts from both sides of the table and to understand exactly how carrier pricing is structured at every level. He brings that depth to every TruParcel engagement, leading the operational side of the business with a focus on analysis, negotiation strategy, and the kind of industry knowledge that takes decades to build. James is the reason TruParcel exists — he had the expertise, and Mike convinced him it was time to use it differently.',
     detail: null as string | null,
     linkedin: null as string | null,
-    photo: '/assets/team-james-matthews.png',
+    photo: '/assets/team-james-matthews.jpg',
     altText: 'James Matthews, EVP of Operations at TruParcel',
   },
   {
@@ -21,7 +21,7 @@ const TEAM = [
     bio: 'Mike has more than 20 years of experience in sales and business development, with a track record of building national-level client relationships across complex service categories. He co-founded TruParcel because he believed — and still believes — that businesses of all sizes deserve access to the kind of logistics expertise that has historically been reserved for the largest shippers. Mike leads the client relationship side of the business and is the person most likely to pick up the phone when you call.',
     detail: null as string | null,
     linkedin: null as string | null,
-    photo: '/assets/team-mike-hooghkirk.png',
+    photo: '/assets/team-mike-hooghkirk.jpg',
   },
   {
     name: 'Todd Wallin',
@@ -29,7 +29,7 @@ const TEAM = [
     bio: 'Todd brings something most logistics consultants don\'t have — the perspective of someone who has sat on the other side of the table as a business owner. With more than 20 years of experience running businesses in the printing, packaging, and promotional items industries, Todd understands what it actually costs to run a lean operation and what it feels like when shipping expenses erode margin. He came to TruParcel through Mike, and his background as an international sourcing specialist and experienced negotiator makes him one of the most practically useful people in the room when a contract conversation gets complicated.',
     detail: null as string | null,
     linkedin: null as string | null,
-    photo: '/assets/team-todd-wallin.png',
+    photo: '/assets/team-todd-wallin.jpg',
     objectFit: 'cover' as const,
   },
   {
@@ -38,7 +38,7 @@ const TEAM = [
     bio: 'Josue is the reason TruParcel\'s platform can do at scale what most audit companies do manually. With more than 15 years of experience across cloud architecture and SaaS product development, he brings the rare combination of deep technical ability and product strategy — the skill set that turns a process into a system. He has led cross-functional teams through complex platform builds and product launches, and at TruParcel he is responsible for making sure the technology behind every client engagement is fast, accurate, and continuously improving.',
     detail: null as string | null,
     linkedin: null as string | null,
-    photo: '/assets/team-josue-tello.png',
+    photo: '/assets/team-josue-tello.jpg',
   },
 ];
 
