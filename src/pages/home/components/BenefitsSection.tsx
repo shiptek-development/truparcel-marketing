@@ -146,8 +146,8 @@ export default function BenefitsSection() {
           <motion.div className="absolute inset-0 w-full h-full" style={{ y: bgY }}>
             <div className="w-full h-full" style={{ height: '120%', marginTop: '-10%' }}>
               <img
-                src="/assets/images/5-25.webp"
-                alt="TruParcel team analyzing logistics data"
+                src="/assets/images/truparcel-team-review-daylight.webp"
+                alt="A finance leader reviewing shipping costs with two operations managers"
                 className="w-full h-full object-cover object-top"
               />
             </div>

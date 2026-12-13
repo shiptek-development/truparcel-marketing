@@ -100,7 +100,7 @@ const STATIC_META = {
     h1: 'Stop Overpaying for Shipping.',
     description:
       'TruParcel negotiates better parcel contracts and audits shipping invoices to uncover savings and recover money. Clients save 20–30% on average.',
-    heroImage: '/assets/images/truparcel-hero-sorting-lines-002-26.webp',
+    heroImage: '/assets/images/truparcel-hero-cfo-handshake-dusk.webp',
     // No page-specific schema needed — the Organization on the homepage is sufficient.
   },
   '/about': {

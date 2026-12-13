@@ -73,9 +73,8 @@ _Started 2026-12-02._
 - [ ] Rewrite the two service pages in the new voice (they still carry ShipRx-era copy, incl. the
       unconfirmed proof above); decide whether carrier guides and the GRI report stay.
 - [ ] GRI report PDFs are ShipRx-branded — TruParcel version (Todd) or remove the downloads.
-- [ ] Hero image: 4 new options generated in OpenArt (ShipRx project → TruParcel folder). Pick one,
-      add it as `public/assets/images/truparcel-hero-*.webp`, swap it into `HeroSection.tsx`,
-      `index.html` preload and the `/` `heroImage` in `generate-page-meta.js`.
+- [x] New hero (CFO handshake at dusk) and "Why TruParcel" photo, generated in OpenArt (ShipRx project →
+      TruParcel folder). Rule: no text baked into images — copy goes over them in HTML.
 - [ ] Imagery: check `*-why-us` and other images for trucks/boxes or ShipRx branding.
 - [x] Trimmed the 4 page titles over 60 chars.
 - [ ] Replace the inherited ShipRx voice/messaging docs in `docs/brand/` with TruParcel versions.

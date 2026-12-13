@@ -24,8 +24,8 @@ export default function HeroSection() {
       >
         <div className="w-full h-full" style={{ height: '120%', marginTop: '-10%' }}>
           <img
-            src="/assets/images/truparcel-hero-sorting-lines-002-26.webp"
-            alt="TruParcel automated parcel sorting assembly lines"
+            src="/assets/images/truparcel-hero-cfo-handshake-dusk.webp"
+            alt="A CFO and a procurement manager shaking hands after a contract review"
             className="w-full h-full object-cover object-top"
           />
         </div>
