@@ -22,6 +22,17 @@ interface RequestBody {
  */
 export const EXCLUDED_RECIPIENTS: readonly string[] = ['james@shiprx.com', 'jim@shiprx.com'];
 
+/**
+ * Company value that marks a submission as an internal test. Matched case-insensitively,
+ * ignoring extra spaces. Test leads email only TEST_LEAD_RECIPIENT (not the whole team) and are
+ * still stored in PigeonAI like any other lead.
+ */
+export const INTERNAL_TEST_COMPANY = 'internal test';
+
+export function isInternalTest(company: string): boolean {
+  return company.trim().replace(/\s+/g, ' ').toLowerCase() === INTERNAL_TEST_COMPANY;
+}
+
 const SPEND_LABELS: Record<string, string> = {
   '500k_1m': '$500K – $1M',
   '1m_5m': '$1M – $5M',
@@ -74,7 +85,7 @@ async function _handleContact(request: Request, env: Env): Promise<Response> {
   }
 
   const annualSpendLabel = body.annual_spend ? (SPEND_LABELS[body.annual_spend] ?? body.annual_spend) : '';
-  const emailError = await sendInternalEmail(env, {
+  const emailError = await sendInternalEmail(env, isInternalTest(company), {
     firstName,
     lastName,
     email,
@@ -116,11 +127,12 @@ async function _handleContact(request: Request, env: Env): Promise<Response> {
 }
 
 /** Sends the team notification. Returns null on success, or the error message. */
-async function sendInternalEmail(env: Env, model: Record<string, string>): Promise<string | null> {
+async function sendInternalEmail(env: Env, internalTest: boolean, model: Record<string, string>): Promise<string | null> {
   const { POSTMARK_SERVER_TOKEN: token, POSTMARK_FROM_EMAIL: fromEmail } = env;
   if (!token || !fromEmail) return 'Email service not configured';
 
-  const internalEmails = (env.POSTMARK_INTERNAL_EMAILS ?? '')
+  const recipients = internalTest ? env.TEST_LEAD_RECIPIENT : env.POSTMARK_INTERNAL_EMAILS;
+  const internalEmails = (recipients ?? '')
     .split(',')
     .map((e) => e.trim())
     .filter(Boolean)

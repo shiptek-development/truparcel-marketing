@@ -27,6 +27,8 @@ repo and still describes how the code works; brand/copy rules are overridden by 
 5. **Lead emails never go to James.** Recipients are the `POSTMARK_INTERNAL_EMAILS` var in `wrangler.jsonc`
    (Mike, Todd, Josue), and `worker/api/contact.ts` drops `EXCLUDED_RECIPIENTS` (`james@` / `jim@shiprx.com`)
    even if someone adds them back. Guarded by tests. Don't create a `POSTMARK_INTERNAL_EMAILS` secret.
+   Test leads: a submission whose company is "Internal Test" emails only `TEST_LEAD_RECIPIENT` (Josue);
+   it's still stored in PigeonAI.
 6. **Lead source.** Contact submissions and 404s go to PigeonAI website-intake (`worker/api/pigeonai.ts`), which
    stamps every record `site: 'truparcel'`; the careers form sends `site=truparcel` too. The contact form also
    passes `siteBrand` (from the `SITE_BRAND` Worker var) to the Postmark `InternalContactForm` template.
