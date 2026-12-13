@@ -1,5 +1,11 @@
 # CTA Text Standards
 
+> **TruParcel (2026-12-12):** the site uses one primary CTA everywhere — `Get Your Shipping Savings Review`,
+> the brand guide's first choice. It replaces the inherited ShipRx "See My Savings" family and
+> "Find my savings" / "Start Your Free Analysis". `Schedule a consultation` stays as the secondary
+> (Calendly) action. The paid `/lp/*` pages still say "Get free analysis" — not yet updated.
+> TruParcel's GTM container (`GTM-5ZF2M3V9`) is new; if any trigger was built on the old text, update it.
+
 CTA button and link text must be **exactly consistent** across the site. GTM conversion tracking matches on exact text — one capital letter difference creates a second trigger and splits conversion data.
 
 ## Canonical strings (copy exactly)
@@ -7,10 +13,8 @@ CTA button and link text must be **exactly consistent** across the site. GTM con
 | CTA | Canonical text | Where used |
 |-----|---------------|------------|
 | Calendly / strategy call button | `Schedule a consultation` | All pages — sentence case, lowercase "c" |
-| Nav bar primary CTA | `See My Savings` | NavBar desktop + mobile |
-| Footer CTA | `See My Savings` | Footer |
-| Contact form heading | `See your savings` | ContactForm heading (above the fields) |
-| Contact form submit | `See my savings` | ContactForm button |
+| **Primary CTA (TruParcel)** | `Get Your Shipping Savings Review` | Nav (desktop + mobile), footer, homepage hero, homepage process section, contact form submit |
+| Contact form heading | `Get your shipping savings review` | ContactForm heading (above the fields) |
 | Page-level CTA (contextual) | Varies by page context — always lowercase after first word | ProcessSection, blog, calculator, etc. |
 
 ## Rules

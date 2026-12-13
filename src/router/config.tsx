@@ -3,10 +3,8 @@ import { Navigate } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 const NotFound = lazy(() => import("../pages/NotFound"));
 const Home = lazy(() => import("../pages/home/page"));
-const RefundAuditing = lazy(() => import("../pages/services/refund-auditing/page"));
-const ContractAnalysis = lazy(() => import("../pages/services/contract-analysis/page"));
-const RateNegotiation = lazy(() => import("../pages/services/rate-negotiation/page"));
-const ShippingStrategy = lazy(() => import("../pages/services/shipping-strategy/page"));
+const InvoiceAuditing = lazy(() => import("../pages/services/invoice-auditing/page"));
+const ContractNegotiation = lazy(() => import("../pages/services/contract-negotiation/page"));
 const CarrierGuidesIndex = lazy(() => import("../pages/resources/carrier-guides/page"));
 const FedexCarrierGuide = lazy(() => import("../pages/resources/carrier-guides/fedex/page"));
 const UpsCarrierGuide = lazy(() => import("../pages/resources/carrier-guides/ups/page"));
@@ -31,10 +29,14 @@ const routes: RouteObject[] = [
   { path: "/careers", element: <CareersPage /> },
   { path: "/contact", element: <ContactPage /> },
   { path: "/privacy", element: <PrivacyPage /> },
-  { path: "/services/refund-auditing", element: <RefundAuditing /> },
-  { path: "/services/contract-analysis", element: <ContractAnalysis /> },
-  { path: "/services/rate-negotiation", element: <RateNegotiation /> },
-  { path: "/services/shipping-strategy", element: <ShippingStrategy /> },
+  { path: "/services/contract-negotiation", element: <ContractNegotiation /> },
+  { path: "/services/invoice-auditing", element: <InvoiceAuditing /> },
+  // Old service URLs (4 services folded into 2). Real 301s live in public/_redirects;
+  // these are the SPA safety net.
+  { path: "/services/rate-negotiation", element: <Navigate to="/services/contract-negotiation" replace /> },
+  { path: "/services/contract-analysis", element: <Navigate to="/services/contract-negotiation" replace /> },
+  { path: "/services/shipping-strategy", element: <Navigate to="/services/contract-negotiation" replace /> },
+  { path: "/services/refund-auditing", element: <Navigate to="/services/invoice-auditing" replace /> },
   // Paid landing pages — noindex, no nav, conversion-focused
   { path: "/lp/parcel-audit", element: <ParcelAuditLP /> },
   { path: "/lp/rate-negotiation", element: <RateNegotiationLP /> },

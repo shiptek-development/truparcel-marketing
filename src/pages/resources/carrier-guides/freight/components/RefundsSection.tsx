@@ -199,7 +199,7 @@ export default function RefundsSection() {
           headline="The Carmack Amendment gives freight shippers 9 months to file cargo claims and 18 months to recover overcharges — but both require documentation and follow-through."
           subtext="TruParcel manages freight claims and overcharge recovery for shippers who don't have the bandwidth to audit every PRO against the contracted tariff."
           buttonLabel="Talk to us about freight audit and recovery"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

@@ -4,49 +4,59 @@ import { motion, useInView } from 'framer-motion';
 const DIFFERENTIATORS = [
   {
     number: '01',
-    icon: 'ri-database-2-line',
-    title: 'We negotiate from a position of knowledge — not hope',
-    body: 'Every TruParcel negotiation is backed by a complete shipping profile analysis, real market benchmarks, and documented carrier performance data. We don\'t walk into a carrier conversation without knowing exactly what the contract should look like — and exactly what it will take to get there.',
-    link: '/services/contract-analysis',
-    linkText: 'How we build that picture first',
-  },
-  {
-    number: '02',
-    icon: 'ri-team-line',
-    title: 'Your logistics team stays in control',
-    body: 'For companies with a logistics team, we work alongside them — giving them the data, context, and expertise to lead the conversation with confidence. We make them harder to ignore at the carrier table, not redundant. The relationship with the carrier stays yours.',
+    icon: 'ri-checkbox-multiple-line',
+    title: '100% of invoices reviewed — not a sample',
+    body: 'Most parcel audit companies work from a sample. We don\'t. Every invoice, every line, every shipment is reviewed automatically. Errors in the long tail add up at high volume — and that\'s exactly where sample-based audits stop looking.',
     link: null,
     linkText: null,
   },
   {
+    number: '02',
+    icon: 'ri-line-chart-line',
+    title: 'We go beyond the audit',
+    body: 'Refund recovery is step one. The audit data we collect also informs contract analysis and your broader shipping strategy — so clients are better positioned at every renewal. Most audit-only services stop where the real value begins.',
+    link: '/services/contract-negotiation',
+    linkText: 'Learn about contract analysis',
+  },
+  {
     number: '03',
-    icon: 'ri-global-line',
-    title: 'We work across all major carriers',
-    body: 'UPS, FedEx, USPS, DHL, and regional carriers — our negotiation expertise isn\'t tied to one relationship or one carrier playbook. We understand how each carrier structures concessions, where they have genuine flexibility, and how to use competitive tension across all of them simultaneously.',
+    icon: 'ri-user-star-line',
+    title: 'Direct owner access — not a support queue',
+    body: 'Every client at TruParcel has direct access to the owners. Not a rep, not a ticket system — the people who built this business. When something needs attention, you reach the people personally invested in getting it right.',
     link: null,
     linkText: null,
   },
   {
     number: '04',
-    icon: 'ri-radar-line',
-    title: 'The relationship continues after the contract is signed',
-    body: 'Negotiation is one step in a continuous process. We monitor your invoices through our refund auditing service, track carrier performance against the terms we secured, and flag anything that needs attention — so the contract you negotiated actually delivers what it promised.',
-    link: '/services/refund-auditing',
-    linkText: 'Learn about refund auditing',
+    icon: 'ri-percent-line',
+    title: 'Performance-based fees — percentage of what\'s recovered',
+    body: 'We earn a percentage of the refunds we recover for you. No recovery, no fee. There\'s no upfront cost, no retainer, no minimum commitment. Our incentives are entirely aligned with yours.',
+    link: null,
+    linkText: null,
+  },
+  {
+    number: '05',
+    icon: 'ri-building-2-line',
+    title: 'We meet in person',
+    body: 'With 3 office locations, we\'re happy to meet face to face — especially for clients who prefer to discuss sensitive shipping data and carrier contracts in person. Not many audit companies offer that.',
+    link: null,
+    linkText: null,
   },
 ];
 
 function DifferentiatorCard({ item, index }: { item: typeof DIFFERENTIATORS[0]; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
+
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.65, delay: index * 0.1, ease: 'easeOut' }}
-      className="flex gap-6 p-8 rounded-xl border border-gray-100 bg-white hover:border-[#0F9ED9]/30 transition-colors duration-200 cursor-default"
+      className="flex gap-6 p-8 rounded-xl border border-gray-100 bg-white hover:border-[#0F9ED9]/30 transition-colors duration-200"
     >
+      {/* Number */}
       <div className="flex-shrink-0">
         <span
           className="text-4xl font-bold text-[#0F9ED9]/20 leading-none select-none"
@@ -55,6 +65,8 @@ function DifferentiatorCard({ item, index }: { item: typeof DIFFERENTIATORS[0]; 
           {item.number}
         </span>
       </div>
+
+      {/* Content */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-3 mb-3">
           <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#0F9ED9]/10 flex-shrink-0">
@@ -94,6 +106,8 @@ export default function WhyTruParcelSection() {
     <section className="py-28" style={{ background: '#f7f9fb' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 lg:gap-24 items-start">
+
+          {/* Left — sticky header */}
           <motion.div
             ref={headerRef}
             initial={{ opacity: 0, y: 32 }}
@@ -108,24 +122,29 @@ export default function WhyTruParcelSection() {
               className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight tracking-tight"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              Negotiation is only
-              <br />as good as the
+              Not all parcel audit
               <br />
-              <span className="text-[#0F9ED9]">preparation behind it.</span>
+              companies look at
+              <br />
+              <span className="text-[#0F9ED9]">the same things.</span>
             </h2>
             <div className="mt-3 w-12 h-1 rounded-full bg-[#0F9ED9]" />
             <p className="mt-8 text-sm text-gray-500 leading-relaxed max-w-xs">
-              Here is what separates a TruParcel negotiation from an in-house conversation with a carrier rep.
+              There are a number of parcel audit companies in the market.
+              Here is what makes TruParcel different.
             </p>
+
+            {/* Side image */}
             <div className="mt-12 rounded-xl overflow-hidden" style={{ height: 260 }}>
               <img
-                src="/assets/images/why-truparcel-rateneg-001-39.webp"
-                alt="TruParcel presenting carrier negotiation data to client leadership team"
+                src="/assets/images/refund-auditing-why-us.webp"
+                alt="TruParcel owners meeting with client in person"
                 className="w-full h-full object-cover object-top"
               />
             </div>
           </motion.div>
 
+          {/* Right — cards */}
           <div className="flex flex-col gap-5">
             {DIFFERENTIATORS.map((item, i) => (
               <DifferentiatorCard key={item.number} item={item} index={i} />

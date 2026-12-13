@@ -243,7 +243,7 @@ export default function SurchargesSection() {
           headline="FedEx surcharges compound quickly at scale."
           subtext="TruParcel audits every FedEx invoice to identify surcharges applied outside your contract terms — and recovers the difference."
           buttonLabel="See how we reduce surcharge exposure"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

@@ -256,28 +256,28 @@ export default function AboutPage() {
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
-                  to="/services/refund-auditing"
+                  to="/services/invoice-auditing"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F9ED9] hover:underline cursor-pointer"
                 >
                   <i className="ri-arrow-right-s-line" />
                   Refund auditing
                 </Link>
                 <Link
-                  to="/services/contract-analysis"
+                  to="/services/contract-negotiation"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F9ED9] hover:underline cursor-pointer"
                 >
                   <i className="ri-arrow-right-s-line" />
                   Contract analysis
                 </Link>
                 <Link
-                  to="/services/rate-negotiation"
+                  to="/services/contract-negotiation"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F9ED9] hover:underline cursor-pointer"
                 >
                   <i className="ri-arrow-right-s-line" />
                   Rate negotiation
                 </Link>
                 <Link
-                  to="/services/shipping-strategy"
+                  to="/services/contract-negotiation"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F9ED9] hover:underline cursor-pointer"
                 >
                   <i className="ri-arrow-right-s-line" />

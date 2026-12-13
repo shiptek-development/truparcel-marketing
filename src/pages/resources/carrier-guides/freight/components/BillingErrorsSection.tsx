@@ -132,7 +132,7 @@ export default function BillingErrorsSection() {
           headline="Freight billing error recovery requires tariff-level verification — a manual process that most finance teams don't have bandwidth for."
           subtext="TruParcel audits freight invoices against contracted tariffs and FAK provisions, recovering charges that standard invoice review misses."
           buttonLabel="Talk to us about freight auditing"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

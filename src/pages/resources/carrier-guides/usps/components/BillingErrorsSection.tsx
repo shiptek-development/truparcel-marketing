@@ -214,7 +214,7 @@ export default function BillingErrorsSection() {
           headline="Most USPS billing disputes go unfiled because no one is systematically reviewing the invoices."
           subtext="TruParcel audits USPS accounts alongside UPS and FedEx, capturing refundable charges and weight adjustment disputes before the 30-day window closes."
           buttonLabel="See how our audit process works"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

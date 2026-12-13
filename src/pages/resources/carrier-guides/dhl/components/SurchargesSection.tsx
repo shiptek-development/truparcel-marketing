@@ -175,7 +175,7 @@ export default function SurchargesSection() {
           headline="DHL surcharges for international shipments can equal or exceed the base rate — modeling the full cost is essential."
           subtext="TruParcel analyzes DHL total cost of shipment, including surcharge accumulation by destination market, as part of every carrier strategy engagement."
           buttonLabel="See how we analyze your carrier costs"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

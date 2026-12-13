@@ -137,7 +137,7 @@ export default function ContractsSection() {
           headline="Most companies sign FedEx contracts without knowing what they left on the table."
           subtext="TruParcel performs a forensic analysis of your FedEx contract — benchmarking every term against current market rates and identifying every lever before your next renewal."
           buttonLabel="See how we analyze your FedEx contract"
-          buttonHref="/services/contract-analysis"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

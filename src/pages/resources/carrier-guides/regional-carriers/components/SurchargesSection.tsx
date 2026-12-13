@@ -234,7 +234,7 @@ export default function SurchargesSection() {
           headline="Regional carrier surcharges are almost always lower than UPS and FedEx — but the exact difference requires modeling your specific shipment profile."
           subtext="TruParcel models regional carrier total cost alongside national carriers to identify where regional carriers create genuine per-package cost advantage for your geography."
           buttonLabel="See how we analyze your carrier mix"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

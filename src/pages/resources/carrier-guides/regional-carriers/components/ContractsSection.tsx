@@ -199,7 +199,7 @@ export default function ContractsSection() {
           headline="Regional carrier negotiations move faster than national carrier negotiations — but the value case requires total cost modeling, not just rate comparison."
           subtext="TruParcel brings full total cost analysis and competitive benchmarks to regional carrier negotiations, ensuring the surcharge structure is as favorable as the base rates."
           buttonLabel="Talk to us about contract analysis"
-          buttonHref="/services/contract-analysis"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

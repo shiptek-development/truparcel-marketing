@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { StatsBar } from '@/components/StatsBar.tsx';
 
-export default function ContractHeroSection() {
+export default function RefundHeroSection() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '25%']);
@@ -16,17 +16,16 @@ export default function ContractHeroSection() {
       <motion.div className="absolute inset-0 w-full h-full" style={{ y: bgY }}>
         <div className="w-full" style={{ height: '120%', marginTop: '-10%' }}>
           <img
-            src="/assets/images/contract-analysis-hero.webp"
-            alt="Executive boardroom with carrier contracts and city skyline — TruParcel carrier contract analysis"
+            src="/assets/images/refund-auditing-hero.webp"
+            alt="Aerial view of massive logistics hub and distribution facility"
             className="w-full h-full object-cover object-top"
           />
         </div>
       </motion.div>
 
       {/* Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1D3540]/78 via-[#1D3540]/65 to-[#1D3540]/85 z-10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1D3540]/55 via-transparent to-transparent z-10" />
-      <div className="absolute inset-0 bg-[#1D3540]/20 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1D3540]/80 via-[#1D3540]/65 to-[#1D3540]/88 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1D3540]/50 via-transparent to-transparent z-10" />
 
       {/* Content */}
       <motion.div
@@ -41,11 +40,9 @@ export default function ContractHeroSection() {
           className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F9ED9]/40 bg-[#0F9ED9]/10"
         >
           <span className="w-4 h-4 flex items-center justify-center text-[#0F9ED9]">
-            <i className="ri-file-search-line text-sm" />
+            <i className="ri-shield-check-line text-sm" />
           </span>
-          <span className="text-xs font-semibold tracking-widest uppercase text-[#0F9ED9]">
-            Carrier Contract Analysis
-          </span>
+          <span className="text-xs font-semibold tracking-widest uppercase text-[#0F9ED9]">Parcel Invoice Auditing</span>
         </motion.div>
 
         {/* H1 */}
@@ -53,12 +50,12 @@ export default function ContractHeroSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.35 }}
-          className="text-3xl sm:text-5xl lg:text-[62px] font-bold text-gray-100 max-w-5xl leading-[1.1] tracking-tight"
+          className="text-3xl sm:text-5xl lg:text-[64px] font-bold text-white max-w-5xl leading-[1.1] tracking-tight"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          Your UPS, FedEx, USPS, and DHL Contracts
+          Parcel Audit Service That Recovers
           <br className="hidden sm:block" />
-          <span className="text-[#0F9ED9]">Are Saying More Than You Think</span>
+          <span className="text-[#0F9ED9]">Money You're Already Owed</span>
         </motion.h1>
 
         {/* Subtext */}
@@ -66,11 +63,11 @@ export default function ContractHeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}
-          className="mt-7 text-base lg:text-xl text-white max-w-2xl leading-relaxed"
+          className="mt-7 text-base lg:text-xl text-white/60 max-w-2xl leading-relaxed"
         >
-          Most companies sign carrier contracts without fully understanding what's inside them. TruParcel
-          performs a forensic analysis of every term, condition, and surcharge — revealing leverage you
-          didn't know you had before your next renewal.
+          Carrier billing errors are more common than most companies realize. Our parcel audit software
+          automatically reviews every invoice, identifies every error, and files every refund claim —
+          so you recover what's already yours without lifting a finger.
         </motion.p>
 
         {/* CTA */}
@@ -80,8 +77,17 @@ export default function ContractHeroSection() {
           transition={{ duration: 0.8, delay: 0.65 }}
           className="mt-10 flex flex-col items-center gap-4"
         >
-          <p className="text-xs text-white/70 tracking-wide">
-            Performance-based &nbsp;·&nbsp; No upfront cost &nbsp;·&nbsp; Works across all major carriers
+          <Link
+            to="/contact"
+            className="px-9 py-4 rounded-md bg-[#0F9ED9] text-white font-semibold text-sm tracking-wide hover:bg-[#0B85B8] transition-all duration-200 cursor-pointer whitespace-nowrap inline-flex items-center gap-2"
+          >
+            Schedule a consultation
+            <span className="w-4 h-4 flex items-center justify-center">
+              <i className="ri-arrow-right-line text-sm" />
+            </span>
+          </Link>
+          <p className="text-xs text-white/35 tracking-wide">
+            Performance-based &nbsp;·&nbsp; No upfront cost &nbsp;·&nbsp; Results within 48 hours
           </p>
         </motion.div>
       </motion.div>

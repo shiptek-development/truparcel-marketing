@@ -315,7 +315,7 @@ export default function StrengthsWeaknessesSection() {
           headline="Mode selection — freight vs. parcel, LTL vs. FTL — has a larger cost impact than carrier selection. It's where optimization starts."
           subtext="TruParcel analyzes your shipment profile to identify mode-switching opportunities and carrier contract improvements that reduce total freight cost."
           buttonLabel="Talk to us about shipping strategy"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

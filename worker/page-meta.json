@@ -1,9 +1,9 @@
 {
   "/": {
-    "title": "Parcel Audit & Carrier Contract Negotiation | TruParcel",
-    "h1": "Your Parcel Spend Is More Negotiable Than You Think.",
-    "description": "Parcel contracts are complex, and carriers negotiate them daily. TruParcel equips you with benchmarks, audits, and a clear plan so you save 20–30% on average.",
-    "heroImage": "https://truparcel.com/assets/images/truparcel-hero-sorting-lines-002-26.webp"
+    "title": "Parcel Contract Negotiation & Invoice Auditing | TruParcel",
+    "h1": "Stop Overpaying for Shipping.",
+    "description": "TruParcel negotiates better parcel contracts and audits shipping invoices to uncover savings and recover money. Clients save 20–30% on average.",
+    "heroImage": "https://truparcel.com/assets/images/truparcel-hero-cfo-handshake-dusk.webp"
   },
   "/about": {
     "title": "About TruParcel — The Team Behind the Savings | TruParcel",
@@ -794,108 +794,16 @@
       }
     ]
   },
-  "/services/contract-analysis": {
-    "title": "TruParcel: Carrier Contract Analysis — UPS, FedEx, USPS, DHL",
-    "h1": "Surface the Hidden Costs in Your Carrier Contracts",
-    "description": "Carrier contracts bury cost drivers in surcharges and fine print. TruParcel equips you with clause-by-clause benchmarks so you enter renewal knowing what to…",
-    "heroImage": "https://truparcel.com/assets/images/contract-analysis-hero.webp",
-    "schema": [
-      {
-        "@type": "Service",
-        "@id": "https://truparcel.com/services/contract-analysis#service",
-        "name": "Carrier Contract Analysis",
-        "serviceType": "Carrier Contract Analysis",
-        "description": "Forensic analysis of UPS, FedEx, USPS, and DHL parcel contracts. Benchmarks every term against current market rates and identifies hidden cost drivers before contract renewal.",
-        "provider": {
-          "@id": "https://truparcel.com/#organization"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "United States"
-        },
-        "url": "https://truparcel.com/services/contract-analysis"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is carrier contract analysis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Carrier contract analysis is a systematic, clause-by-clause review of your UPS, FedEx, USPS, DHL, or regional carrier contracts — benchmarking your rates, surcharges, accessorial fees, and service guarantee terms against current market standards. The goal is to identify where your contract underperforms, where leverage exists before renewal, and where you're paying more than companies at comparable shipping volumes. It's different from a refund audit, which reviews invoices for billing errors. Contract analysis examines the terms that govern what you're billed in the first place."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I know if my UPS or FedEx contract is competitive?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The honest answer: you can't know without market data. Most companies benchmark against the carrier's published tariff, which tells you how much you're saving versus list price — not whether those savings are competitive for a company at your volume and shipping profile. A UPS or FedEx contract that looks strong against the published rate schedule can still be significantly behind market if the discount tiers, surcharge structures, and accessorial terms weren't negotiated with real benchmarks in hand. That's precisely what carrier contract analysis is designed to determine."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is typically negotiable in a carrier contract?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "More than most companies realize. Base rate discounts and tier thresholds are the most visible, but surcharge structures — fuel surcharges, residential fees, extended area surcharges — are often negotiable and compound significantly across high volume. Minimum volume commitments, service guarantee terms, accessorial fee schedules, and renewal notice windows are all negotiable with the right data and positioning."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How often should I review my carrier contract?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "At minimum, before every renewal — and ideally on an annual basis even between renewals. Carrier pricing evolves, market benchmarks shift, and your own shipping profile changes in ways that affect what terms you can command. A contract that was competitive three years ago may no longer reflect your volume or the current market."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "We negotiated our own contract — do we still need an analysis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — and this is one of the most common situations we work in. Companies that negotiate in-house often achieve real savings over published tariffs. What they typically lack is market benchmark data — what are companies at comparable volume profiles actually paying for similar service levels? Without that reference point, there's no way to know how far the conversation could have gone."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does TruParcel charge for contract analysis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TruParcel's fees are 100% performance-based — tied to the savings we identify and help you secure. There's no upfront cost, no retainer, and no charge if the analysis doesn't produce results. Every engagement begins under a mutual NDA, so your contract data and shipping details are protected before anything is shared."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can you analyze contracts for multiple carriers at once?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We analyze UPS, FedEx, USPS, DHL, and regional carriers — simultaneously, across all your contracts. Cross-carrier analysis is often where the most significant insights come from: understanding how your volume distribution across carriers affects your leverage with each one, and whether your carrier mix is optimized for your shipping profile."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens after the contract analysis is complete?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The analysis is the beginning, not the end. The findings feed directly into rate negotiation — we use the benchmarks and identified gaps to prepare your carrier negotiation strategy and support the conversation. From there, our refund auditing service monitors ongoing invoice accuracy against the terms you've secured."
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "/services/rate-negotiation": {
-    "title": "Parcel Rate Negotiation — Lower Shipping Costs | TruParcel",
+  "/services/contract-negotiation": {
+    "title": "Parcel Contract Negotiation — Better Rates | TruParcel",
     "h1": "Level the Playing Field in Carrier Negotiations",
     "description": "Carriers negotiate daily; most shippers don't. TruParcel equips you with market benchmarks and a clear plan, so you can save 20–30% on average.",
     "heroImage": "https://truparcel.com/assets/images/rate-negotiation-hero-001-36.webp",
     "schema": [
       {
         "@type": "Service",
-        "@id": "https://truparcel.com/services/rate-negotiation#service",
-        "name": "Parcel Rate Negotiation",
+        "@id": "https://truparcel.com/services/contract-negotiation#service",
+        "name": "Parcel Contract Negotiation",
         "serviceType": "Carrier Rate Negotiation",
         "description": "End-to-end UPS, FedEx, USPS, and DHL contract negotiation. Average client savings of 20-30%. Performance-based — no upfront fees.",
         "provider": {
@@ -905,7 +813,7 @@
           "@type": "Country",
           "name": "United States"
         },
-        "url": "https://truparcel.com/services/rate-negotiation"
+        "url": "https://truparcel.com/services/contract-negotiation"
       },
       {
         "@type": "FAQPage",
@@ -978,16 +886,16 @@
       }
     ]
   },
-  "/services/refund-auditing": {
-    "title": "Recover Hidden Parcel Shipping Overcharges | TruParcel",
+  "/services/invoice-auditing": {
+    "title": "Parcel Invoice Auditing — Recover Overcharges | TruParcel",
     "h1": "Recover What's Yours with Automated Parcel Audits",
     "description": "Carrier invoices hide billing errors and missed refunds. TruParcel gives you visibility into every UPS, FedEx & USPS charge so you recover what you're owed.",
     "heroImage": "https://truparcel.com/assets/images/refund-auditing-hero.webp",
     "schema": [
       {
         "@type": "Service",
-        "@id": "https://truparcel.com/services/refund-auditing#service",
-        "name": "Parcel Audit & Refund Recovery",
+        "@id": "https://truparcel.com/services/invoice-auditing#service",
+        "name": "Parcel Invoice Auditing",
         "serviceType": "Parcel Refund Recovery",
         "description": "Audits UPS, FedEx, USPS, and DHL invoices to identify and file refunds for late deliveries, billing errors, and invalid surcharges. Performance-based fee — clients pay only from recovered refunds.",
         "provider": {
@@ -997,7 +905,7 @@
           "@type": "Country",
           "name": "United States"
         },
-        "url": "https://truparcel.com/services/refund-auditing"
+        "url": "https://truparcel.com/services/invoice-auditing"
       },
       {
         "@type": "FAQPage",
@@ -1064,98 +972,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "TruParcel is designed for companies spending $500,000 or more annually on parcel shipping. At that threshold, billing errors become a predictable, ongoing source of recoverable revenue rather than a rare event. Volume is the qualifying factor — not company headcount, industry, or package dimensions."
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "/services/shipping-strategy": {
-    "title": "Parcel Shipping Strategy & Cost Optimization | TruParcel",
-    "h1": "A Parcel Shipping Strategy Built Around Your Data",
-    "description": "Carrier mix and service levels shape every parcel dollar you spend. TruParcel gives you a data-backed strategy across carriers so you can save 20–30% on…",
-    "heroImage": "https://truparcel.com/assets/images/shipping-strategy-hero-drone-002-45.webp",
-    "schema": [
-      {
-        "@type": "Service",
-        "@id": "https://truparcel.com/services/shipping-strategy#service",
-        "name": "Parcel Shipping Strategy",
-        "serviceType": "Shipping Strategy Consulting",
-        "description": "Strategic optimization of parcel shipping profile across carriers, service levels, and lanes. Typically delivers 20-30% savings on annual spend.",
-        "provider": {
-          "@id": "https://truparcel.com/#organization"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "United States"
-        },
-        "url": "https://truparcel.com/services/shipping-strategy"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a parcel shipping strategy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A parcel shipping strategy is the set of decisions a company makes about how it ships — carrier selection, service level choices, packaging dimensions, fulfillment location, and zone distribution — that collectively determine what it costs to move a package from origin to destination. It's distinct from contract negotiation, which addresses the rate applied to each shipment. Shipping strategy addresses the variables that determine what rate tier applies, which carrier charges that rate, and how many surcharges get added on top."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I reduce my UPS or FedEx shipping costs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Most companies start with contract rates — and that's worth doing. But the more complete answer involves analyzing how you ship, not just what rate you're paying. Carrier mix, packaging analysis, zone distribution, and service level analysis typically identify more savings than a rate renegotiation alone — and those savings don't require a new contract."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is dimensional weight pricing and how does it affect my shipping costs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Dimensional weight pricing is a billing method used by UPS, FedEx, USPS, and DHL in which carriers charge based on the greater of actual weight or dimensional weight — calculated by multiplying package dimensions and dividing by a carrier-specific divisor (typically 139 for UPS and FedEx). If the result exceeds the actual weight, you're billed at the dimensional weight rate. For companies shipping products in packaging that isn't tightly fitted to product dimensions, dim weight charges can significantly inflate cost per shipment."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is zone skipping in shipping?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Zone skipping is a shipping strategy in which a company consolidates shipments destined for the same geographic region, transports that consolidated volume to a distribution facility closer to the final destinations, and then injects packages into the carrier network at a lower zone. The result is that individual packages are charged at a lower zone rate, reducing cost per shipment. Zone skipping makes the most sense for companies shipping high volumes to predictable geographic concentrations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I know if my carrier mix is optimized?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "In most cases, you don't — and that's the honest answer. Carrier mix optimization requires modeling your actual shipment data against each carrier's rate structure, zone maps, surcharge schedules, and service performance across your specific shipment types. A shipping profile analysis is the only way to determine whether your current carrier mix reflects the best balance of cost, performance, and leverage."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much can shipping strategy optimization save?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TruParcel clients typically achieve savings of 20–30% on average, with some engagements reaching up to 40%. The savings from shipping strategy are additive to contract negotiation savings — a better contract and a better-structured shipping profile together produce more than either does alone."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does TruParcel charge for shipping strategy analysis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TruParcel's fees are 100% performance-based — a percentage of the documented savings generated through the engagement. There is no upfront cost, no retainer, and no fee if we don't deliver measurable improvement. Every engagement is covered by a mutual NDA before any data is shared."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does shipping strategy relate to contract negotiation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Shipping strategy and contract negotiation address different parts of the same problem, and they compound when done together. Shipping strategy changes how you ship — carrier selection, packaging, service levels, zone optimization. Contract negotiation changes what rate is applied. The shipping profile analysis that powers a strategy engagement is also the foundation of a stronger contract negotiation, building the intelligence that makes the next carrier conversation fundamentally more effective."
             }
           }
         ]

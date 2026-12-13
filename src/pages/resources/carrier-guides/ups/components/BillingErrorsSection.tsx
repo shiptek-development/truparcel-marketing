@@ -225,7 +225,7 @@ export default function BillingErrorsSection() {
           headline="Most UPS billing errors go unclaimed because finding them manually is not realistic at scale."
           subtext="TruParcel's automated audit system reviews 100% of your UPS invoices and files refund claims on every error found."
           buttonLabel="See how we recover what UPS owes you"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

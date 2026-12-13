@@ -199,7 +199,7 @@ export default function RefundsSection() {
           headline="DHL Express late delivery refunds expire in 30 days — and international commitment tracking adds complexity most companies don't build."
           subtext="TruParcel audits DHL shipments alongside other carrier invoices, catching late deliveries and billing errors before the window closes."
           buttonLabel="See how our refund auditing works"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

@@ -199,7 +199,7 @@ export default function ContractsSection() {
           headline="Freight contract optimization requires modeling total cost — not just discount depth — against your actual lane and shipment profile."
           subtext="TruParcel brings full total cost analysis, tariff benchmarking, and FAK optimization to freight negotiations, ensuring the contract reflects how your freight actually moves."
           buttonLabel="Talk to us about freight contract analysis"
-          buttonHref="/services/contract-analysis"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

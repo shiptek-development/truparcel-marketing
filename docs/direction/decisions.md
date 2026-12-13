@@ -14,6 +14,20 @@ Use a month (e.g. `2026-10`) when the exact day isn't known.
 
 ---
 
+## 2026-12-12 — TruParcel homepage, nav and CTA follow Todd's brand guide
+- **Decision:** Homepage leads with "Stop Overpaying for Shipping." and gives the two core services equal weight
+  (Contract Negotiation, Invoice Auditing), then Review → Improve → Measure, approved proof, testimonials and contact.
+  Nav is flat: Contract Negotiation, Invoice Auditing, How It Works, Results, About, Contact. The four ShipRx service
+  pages fold into two (`/services/contract-negotiation`, `/services/invoice-auditing`); old URLs 301. One primary
+  CTA site-wide: "Get Your Shipping Savings Review".
+- **Approved proof (Josue, 2026-12-12):** 20–30% average / up to 40%; no upfront cost / 100% performance-based;
+  the three homepage testimonials; the client logo ticker. Not approved yet: "$1B+ recovered", "48-hour" turnaround.
+- **Why:** `docs/brand/TruParcel_Brand_Standards.pdf` §06–07 — lead with the financial result, plain language,
+  simple nav, one CTA, only verified proof.
+- **Status:** Decided
+- **Affects:** `src/pages/home/*`, `NavBar.tsx`, `Footer.tsx`, `ContactForm.tsx`, `StatsBar.tsx`, `src/router/config.tsx`,
+  `public/_redirects`, `scripts/generate-page-meta.js`, [`../brand/ctas.md`](../brand/ctas.md)
+
 ## 2026-11-06 — Docs live in the repo
 - **Decision:** Brand, direction, and GTM knowledge lives in `docs/` in this repo. `VOICE.md`, `storybrand artifacts/`, and `memory/` moved into it. CLAUDE.md points to `docs/brand/` instead of duplicating voice and CTA rules.
 - **Why:** One source of truth, versioned with the site, reviewable in PRs.

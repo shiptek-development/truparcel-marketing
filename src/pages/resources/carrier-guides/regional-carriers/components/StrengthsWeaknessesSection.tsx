@@ -257,7 +257,7 @@ export default function StrengthsWeaknessesSection() {
           headline="Regional carriers offer real cost advantages — but only for shippers who model total cost, validate service performance, and manage volume allocation carefully."
           subtext="TruParcel analyzes your shipment data to identify whether regional carriers create a genuine cost advantage for your geography, and negotiates the agreements to capture it."
           buttonLabel="Talk to us about your carrier strategy"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

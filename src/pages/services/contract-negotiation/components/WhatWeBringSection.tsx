@@ -101,7 +101,7 @@ export default function WhatWeBringSection() {
                   <strong className="text-gray-900">Nothing left to chance.</strong> Refund auditing, contract analysis, and shipping strategy are complete before we reach the negotiating table — so every conversation is built on a complete picture.
                 </p>
                 <Link
-                  to="/services/contract-analysis"
+                  to="/services/contract-negotiation"
                   className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F9ED9] hover:text-[#0B85B8] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   How contract analysis works

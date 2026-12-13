@@ -202,10 +202,10 @@ export default function NotFound() {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
-                { label: 'Refund Auditing', to: '/services/refund-auditing', icon: 'ri-refund-2-line' },
-                { label: 'Contract Analysis', to: '/services/contract-analysis', icon: 'ri-file-list-3-line' },
-                { label: 'Shipping Strategy', to: '/services/shipping-strategy', icon: 'ri-route-line' },
-                { label: 'Rate Negotiation', to: '/services/rate-negotiation', icon: 'ri-price-tag-3-line' },
+                { label: 'Refund Auditing', to: '/services/invoice-auditing', icon: 'ri-refund-2-line' },
+                { label: 'Contract Analysis', to: '/services/contract-negotiation', icon: 'ri-file-list-3-line' },
+                { label: 'Shipping Strategy', to: '/services/contract-negotiation', icon: 'ri-route-line' },
+                { label: 'Rate Negotiation', to: '/services/contract-negotiation', icon: 'ri-price-tag-3-line' },
                 { label: 'Case Studies', to: '/resources/case-studies', icon: 'ri-file-chart-line' },
               ].map((link) => (
                 <Link

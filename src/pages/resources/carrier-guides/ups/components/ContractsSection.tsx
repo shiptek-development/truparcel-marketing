@@ -131,7 +131,7 @@ export default function ContractsSection() {
           headline="Most companies sign UPS contracts without knowing what they left on the table."
           subtext="TruParcel performs a forensic analysis of your UPS contract — benchmarking every term against current market rates and identifying every lever before your next renewal."
           buttonLabel="See how we analyze your UPS contract"
-          buttonHref="/services/contract-analysis"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

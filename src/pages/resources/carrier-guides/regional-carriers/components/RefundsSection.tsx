@@ -199,7 +199,7 @@ export default function RefundsSection() {
           headline="Regional carrier refunds go unclaimed because most companies don't build the same monitoring infrastructure they have for UPS and FedEx."
           subtext="TruParcel applies the same systematic billing audit and refund capture process to regional carriers as to national carriers."
           buttonLabel="See how our refund auditing works"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

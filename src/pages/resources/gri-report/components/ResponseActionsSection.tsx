@@ -8,7 +8,7 @@ const ACTIONS = [
     label: 'Audit your current contract structure',
     body: 'Percentage-off discount contracts mean the dollar impact of the GRI grows every year as the base rate increases. If your contract was negotiated several years ago, the rate it was built on has been compounding upward while your discount structure has stayed static. The first step is understanding exactly how your contract is structured relative to the GRI.',
     icon: 'ri-file-list-3-line',
-    link: { label: 'Contract analysis', href: '/services/contract-analysis' },
+    link: { label: 'Contract analysis', href: '/services/contract-negotiation' },
   },
   {
     number: '02',
@@ -16,7 +16,7 @@ const ACTIONS = [
     label: 'Review surcharge exposure',
     body: 'GRI announcements are accompanied by surcharge adjustments — residential fees, delivery area surcharges, additional handling thresholds. The headline GRI percentage rarely captures the full cost increase. A complete review of surcharge exposure alongside the base rate change gives a more accurate picture of the total impact.',
     icon: 'ri-price-tag-3-line',
-    link: { label: 'Rate negotiation', href: '/services/rate-negotiation' },
+    link: { label: 'Rate negotiation', href: '/services/contract-negotiation' },
   },
   {
     number: '03',
@@ -24,7 +24,7 @@ const ACTIONS = [
     label: 'Audit your invoices for billing errors',
     body: 'As base rates increase, the dollar value of billing errors increases proportionally — particularly for percentage-based surcharges like fuel. A GRI is a good trigger to review recent invoices for errors that may have been tolerable at lower rates but are now worth recovering.',
     icon: 'ri-search-eye-line',
-    link: { label: 'Refund auditing', href: '/services/refund-auditing' },
+    link: { label: 'Refund auditing', href: '/services/invoice-auditing' },
   },
   {
     number: '04',
@@ -32,14 +32,14 @@ const ACTIONS = [
     label: 'Prepare for your next contract negotiation',
     body: 'A GRI announcement is leverage. It gives shippers a natural reason to reopen a conversation with their carrier — and an opportunity to structure a contract that caps the GRI impact or builds in protections for future increases. Companies that approach renewal immediately after a GRI are in a stronger position than those who wait.',
     icon: 'ri-shake-hands-line',
-    link: { label: 'Rate negotiation', href: '/services/rate-negotiation' },
+    link: { label: 'Rate negotiation', href: '/services/contract-negotiation' },
   },
 ];
 
 const SERVICE_LINKS = [
-  { label: 'Refund auditing', href: '/services/refund-auditing' },
-  { label: 'Contract analysis', href: '/services/contract-analysis' },
-  { label: 'Rate negotiation', href: '/services/rate-negotiation' },
+  { label: 'Refund auditing', href: '/services/invoice-auditing' },
+  { label: 'Contract analysis', href: '/services/contract-negotiation' },
+  { label: 'Rate negotiation', href: '/services/contract-negotiation' },
 ];
 
 export default function ResponseActionsSection() {

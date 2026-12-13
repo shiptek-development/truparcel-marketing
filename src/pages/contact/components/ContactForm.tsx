@@ -73,7 +73,7 @@ export default function ContactForm({ formId = 'truparcel-contact' }: ContactFor
         className="text-lg font-bold text-[#2E4F5F] mb-7"
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
-        See your savings
+        Get your shipping savings review
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -184,7 +184,7 @@ export default function ContactForm({ formId = 'truparcel-contact' }: ContactFor
             Submitting...
           </>
         ) : (
-          'See my savings'
+          'Get Your Shipping Savings Review'
         )}
       </button>
       <p className="mt-4 text-center text-xs text-gray-400">

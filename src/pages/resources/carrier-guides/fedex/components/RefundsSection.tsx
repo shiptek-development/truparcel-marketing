@@ -170,7 +170,7 @@ export default function RefundsSection() {
           headline="Filing FedEx claims manually at scale is not a sustainable process."
           subtext="TruParcel's automated system identifies every refund-eligible error on your FedEx invoices and files every claim — without your team managing the process."
           buttonLabel="Let us handle your FedEx claims automatically"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>
