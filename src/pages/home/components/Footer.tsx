@@ -5,10 +5,8 @@ const FOOTER_NAV = [
   {
     heading: 'Services',
     links: [
-      { label: 'Refund Auditing', href: '/services/refund-auditing' },
-      { label: 'Contract Analysis', href: '/services/contract-analysis' },
-      { label: 'Shipping Strategy', href: '/services/shipping-strategy' },
-      { label: 'Rate Negotiation', href: '/services/rate-negotiation' },
+      { label: 'Contract Negotiation', href: '/services/contract-negotiation' },
+      { label: 'Invoice Auditing', href: '/services/invoice-auditing' },
     ],
   },
   {
@@ -99,17 +97,17 @@ export default function Footer() {
               Start Saving Today
             </h4>
             <p className="text-sm text-white/40 leading-relaxed mb-5">
-              Businesses shipping at scale consistently overpay by 20–30% on annual parcel spend.
-              Let us show you exactly how much you could recover — free, with no commitment.
+              Our clients save 20–30% on parcel spend on average, and up to 40%. Find out what
+              you could save — no upfront cost, no commitment.
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F9ED9] text-white text-sm font-semibold hover:bg-[#0B85B8] transition-colors duration-200 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F9ED9] text-white text-sm font-semibold hover:bg-[#0B85B8] transition-colors duration-200 cursor-pointer"
             >
               <span className="w-4 h-4 flex items-center justify-center">
                 <i className="ri-arrow-right-up-line text-sm" />
               </span>
-              See My Savings
+              Get Your Shipping Savings Review
             </Link>
           </div>
         </div>

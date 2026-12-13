@@ -312,7 +312,7 @@ export default function StrengthsWeaknessesSection() {
           headline="DHL is the right answer for specific international lanes — but total cost modeling by lane is what determines which ones."
           subtext="TruParcel analyzes your international shipment data across carriers to identify where DHL creates genuine cost and service advantage."
           buttonLabel="Talk to us about your carrier strategy"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

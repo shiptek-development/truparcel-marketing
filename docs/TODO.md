@@ -19,8 +19,10 @@ _Started 2026-12-02._
 - [ ] Make `info@` and `careers@truparcel.com` actually receive mail (e.g. Cloudflare Email Routing
       → the ShipRx inboxes).
 - [ ] **Social profiles** — none linked yet (`brand.ts`). Create TruParcel ones, or stay without?
-- [ ] **Proof on the site** — the guide only allows verified results. Confirm the 20–30% / $1B+ /
-      100% stats, client logo strip, testimonials and case studies are approved for TruParcel.
+- [x] **Proof approved** (2026-12-12): 20–30% avg / up to 40%, no upfront cost / performance-based,
+      the 3 homepage testimonials, client logo ticker.
+- [ ] **Still unconfirmed proof:** "$1B+ recovered" (invoice-auditing page), "48 hours" turnaround
+      (invoice-auditing hero + FAQ), and the case studies behind the "Results" nav link.
 - [ ] **Which ShipRx changes to bring over** since the snapshot (`b1cf148` → `b2ce44b`):
       website-intake (contact/404/calculator → PigeonAI), 404 digest instead of per-hit emails,
       `/report/gri/latest` link, `/meet-now` → Calendly, Pages-preview cleanup CI.
@@ -62,15 +64,19 @@ _Started 2026-12-02._
 - [ ] ShipRx site needs no change (blank `site` defaults to `shiprx`); optionally send it explicitly.
 
 ### Content & design (Todd's direction: light, results/ROI-driven, truthful, less technical)
-- [ ] Homepage rewrite first: lead with the savings result, then the two core services with equal
-      weight (Contract Negotiation, Invoice Auditing), then Review → Improve → Measure, proof, CTA.
-- [ ] Simplify navigation per the guide: Home, Contract Negotiation, Invoice Auditing, How It Works,
-      Results, About, Contact.
-- [ ] Pick one primary CTA and use it everywhere (guide: "Get Your Shipping Savings Review").
-- [ ] Rewrite service pages to match; decide whether carrier guides and the GRI report stay.
+- [x] Homepage rewrite: "Stop Overpaying for Shipping.", two equal services, Review → Improve →
+      Measure, approved proof, testimonials, contact.
+- [x] Flat nav: Contract Negotiation, Invoice Auditing, How It Works, Results, About, Contact. The 4
+      service pages folded into 2 (`contract-negotiation`, `invoice-auditing`); old URLs 301.
+- [x] One primary CTA: "Get Your Shipping Savings Review" (nav, footer, hero, process, contact form).
+- [ ] Paid `/lp/*` pages still say "Get free analysis" — switch when TruParcel ads start.
+- [ ] Rewrite the two service pages in the new voice (they still carry ShipRx-era copy, incl. the
+      unconfirmed proof above); decide whether carrier guides and the GRI report stay.
 - [ ] GRI report PDFs are ShipRx-branded — TruParcel version (Todd) or remove the downloads.
-- [ ] Imagery: guide says avoid trucks/boxes/tracking visuals — review the hero (conveyor + boxes)
-      and check `*-why-us` and other images for ShipRx branding.
+- [ ] Hero image: 4 new options generated in OpenArt (ShipRx project → TruParcel folder). Pick one,
+      add it as `public/assets/images/truparcel-hero-*.webp`, swap it into `HeroSection.tsx`,
+      `index.html` preload and the `/` `heroImage` in `generate-page-meta.js`.
+- [ ] Imagery: check `*-why-us` and other images for trucks/boxes or ShipRx branding.
 - [x] Trimmed the 4 page titles over 60 chars.
 - [ ] Replace the inherited ShipRx voice/messaging docs in `docs/brand/` with TruParcel versions.
 
@@ -80,4 +86,4 @@ _Started 2026-12-02._
 - [x] Removed blog code from the Worker, page-meta generator and Vite config (and the `gray-matter` dependency).
 - [x] Team photos resized from 12–16 MB PNGs to ~40 KB 800px JPGs; removed ~11 MB of unused JPG/PNG
       originals sitting next to the WebPs the pages use.
-- [ ] Team photo grid on `/about` is commented out — photos only feed the Person schema. Show it, or leave it?
+- [x] Team photo grid on `/about` stays hidden (decided 2026-12-12); photos only feed the Person schema.

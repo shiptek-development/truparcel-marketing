@@ -199,7 +199,7 @@ export default function ContractsSection() {
           headline="USPS NSA negotiations are less frequent and less fluid than private carrier negotiations — preparation matters more."
           subtext="TruParcel brings current USPS benchmarks and cross-carrier analysis to every agreement engagement, ensuring USPS pricing is modeled in context of your full carrier mix."
           buttonLabel="Talk to us about contract analysis"
-          buttonHref="/services/contract-analysis"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

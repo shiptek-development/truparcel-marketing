@@ -32,15 +32,10 @@ export default function ContactSection() {
             className="mt-3 text-4xl lg:text-5xl font-bold text-[#2E4F5F] leading-tight text-center"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            <span className="block">Your parcel spend is hiding something.</span>
-            <span className="block italic text-[#0F9ED9]">Let&apos;s find out what.</span>
+            <span className="block">Find out what you could save.</span>
           </h2>
-          <p className="mt-6 text-lg font-semibold text-[#2E4F5F] leading-snug" style={{ fontFamily: "'Inter', sans-serif" }}>
-            The question is not if savings exist.{' '}
-            <span className="italic text-[#0F9ED9]">The question is how much.</span>
-          </p>
-          <p className="mt-4 text-base text-gray-500 leading-relaxed">
-            Schedule a consultation or send us your details. We&apos;ll review your situation and get back to you within one business day.
+          <p className="mt-5 text-base text-gray-600 leading-relaxed">
+            Send us your details for a shipping savings review, or book a call with our team. We&apos;ll get back to you within one business day.
           </p>
         </motion.div>
 
@@ -63,8 +58,8 @@ export default function ContactSection() {
               >
                 Book a strategy call
               </h3>
-              <p className="mt-3 text-sm text-white/55 leading-relaxed">
-                Schedule a 30-minute call directly with our team — including the owners. We&apos;ll take an honest look at your shipping profile and give you a straight answer on where savings are likely to exist.
+              <p className="mt-3 text-sm text-white/75 leading-relaxed">
+                A 30-minute call with our team, including the owners. We&apos;ll look at how you ship and tell you plainly where savings are likely.
               </p>
               <ul className="mt-5 flex flex-col gap-3">
                 {[

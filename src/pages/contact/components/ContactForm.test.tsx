@@ -81,7 +81,7 @@ describe('<ContactForm />', () => {
     fillRequiredFields();
     fireEvent.change(screen.getByPlaceholderText('+1 (000) 000-0000'), { target: { value: '555' } });
     fireEvent.change(screen.getByRole('combobox'), { target: { value: '1m_5m' } });
-    fireEvent.click(screen.getByRole('button', { name: /see my savings/i }));
+    fireEvent.click(screen.getByRole('button', { name: /get your shipping savings review/i }));
 
     await waitFor(() => expect(calls).toHaveLength(1));
     expect(calls[0].url).toBe('/api/contact');
@@ -98,18 +98,18 @@ describe('<ContactForm />', () => {
   it('shows the success panel after a successful submission', async () => {
     render(<ContactForm />);
     fillRequiredFields();
-    fireEvent.click(screen.getByRole('button', { name: /see my savings/i }));
+    fireEvent.click(screen.getByRole('button', { name: /get your shipping savings review/i }));
 
     await screen.findByText(/Message Received/i);
     // Form is replaced by the success panel — no submit button visible.
-    expect(screen.queryByRole('button', { name: /see my savings/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /get your shipping savings review/i })).not.toBeInTheDocument();
   });
 
   it('shows an inline error message when the server rejects the submission', async () => {
     stubFetch({ ok: false, status: 500 });
     render(<ContactForm />);
     fillRequiredFields();
-    fireEvent.click(screen.getByRole('button', { name: /see my savings/i }));
+    fireEvent.click(screen.getByRole('button', { name: /get your shipping savings review/i }));
 
     await screen.findByText(/Something went wrong/i);
     // Form is still visible — the user can retry without losing their input.
@@ -122,7 +122,7 @@ describe('<ContactForm />', () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('network down'); }));
     render(<ContactForm />);
     fillRequiredFields();
-    fireEvent.click(screen.getByRole('button', { name: /see my savings/i }));
+    fireEvent.click(screen.getByRole('button', { name: /get your shipping savings review/i }));
 
     await screen.findByText(/Something went wrong/i);
     expect(screen.getByPlaceholderText('you@company.com')).toHaveValue('jane@acme.com');
@@ -144,7 +144,7 @@ describe('<ContactForm />', () => {
     const { calls } = stubFetch();
     render(<ContactForm />);
     fillRequiredFields();
-    fireEvent.click(screen.getByRole('button', { name: /see my savings/i }));
+    fireEvent.click(screen.getByRole('button', { name: /get your shipping savings review/i }));
 
     await waitFor(() => expect(calls).toHaveLength(1));
     const referral = calls[0].body.referral as string;

@@ -190,7 +190,7 @@ export default function BillingErrorsSection() {
           headline="Regional carrier billing errors are as common as national carrier errors — but fewer companies have systematic auditing in place for them."
           subtext="TruParcel audits regional carrier invoices as part of comprehensive billing review, applying the same systematic approach across all carriers in your network."
           buttonLabel="See how our audit process works"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

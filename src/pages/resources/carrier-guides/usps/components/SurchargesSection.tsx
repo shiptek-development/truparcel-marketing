@@ -177,7 +177,7 @@ export default function SurchargesSection() {
           headline="USPS often makes sense as part of a mixed carrier strategy — but the cost model requires explicit analysis."
           subtext="TruParcel models USPS alongside UPS and FedEx in every shipping strategy engagement, ensuring you capture the cost advantage where it exists."
           buttonLabel="See how we optimize your carrier mix"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

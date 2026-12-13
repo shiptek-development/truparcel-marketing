@@ -313,7 +313,7 @@ export default function StrengthsWeaknessesSection() {
           headline="USPS belongs in your carrier mix for specific shipment profiles — but only if you've modeled the total cost."
           subtext="TruParcel analyzes your shipment data across carriers to identify where USPS creates genuine cost advantage and where private carriers are the right answer."
           buttonLabel="Talk to us about your carrier strategy"
-          buttonHref="/services/shipping-strategy"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

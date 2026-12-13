@@ -202,10 +202,8 @@ describe('Service FAQ sections — data-gtm-faq attribute', () => {
   // [data-gtm-faq="true"] is clicked. Removing the attribute silently
   // disables FAQ-engagement tracking on that page.
   const FAQ_FILES = [
-    'src/pages/services/refund-auditing/components/FaqSection.tsx',
-    'src/pages/services/contract-analysis/components/FaqSection.tsx',
-    'src/pages/services/rate-negotiation/components/FaqSection.tsx',
-    'src/pages/services/shipping-strategy/components/FaqSection.tsx',
+    'src/pages/services/invoice-auditing/components/FaqSection.tsx',
+    'src/pages/services/contract-negotiation/components/FaqSection.tsx',
   ];
 
   for (const rel of FAQ_FILES) {

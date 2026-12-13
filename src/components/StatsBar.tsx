@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 const STATS = [
   { value: '20–30%', label: 'Average Annual Savings' },
-  { value: '$1B+', label: 'Recovered in Refunds' },
+  { value: '$0', label: 'Upfront Cost' },
   { value: '100%', label: 'Performance-Based Fees' },
 ];
 

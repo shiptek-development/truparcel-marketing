@@ -15,7 +15,7 @@ import CtaSection from './components/CtaSection';
 export default function RefundAuditingPage() {
     return (
         <div className="overflow-x-hidden">
-            <title>Recover Hidden Parcel Shipping Overcharges | TruParcel</title>
+            <title>Parcel Invoice Auditing — Recover Overcharges | TruParcel</title>
             <meta
                 name="description"
                 content="Carrier invoices hide billing errors and missed refunds. TruParcel gives you visibility into every UPS, FedEx &amp; USPS charge so you recover what you're owed."

@@ -167,9 +167,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       '"We hadn\'t seriously renegotiated in four years. We assumed there was some room — but not $2M worth. The fact that it came from four different directions made it clear this wasn\'t a one-time event."',
 
     relatedLinks: [
-      { label: 'Rate Negotiation', url: '/services/rate-negotiation' },
-      { label: 'Refund Auditing', url: '/services/refund-auditing' },
-      { label: 'Shipping Strategy', url: '/services/shipping-strategy' },
+      { label: 'Contract Negotiation', url: '/services/contract-negotiation' },
+      { label: 'Invoice Auditing', url: '/services/invoice-auditing' },
     ],
   },
 
@@ -253,9 +252,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         ' level. TruParcel found $1.35M in value in a contract we thought was competitive."',
 
     relatedLinks: [
-      { label: 'Rate Negotiation', url: '/services/rate-negotiation' },
-      { label: 'Refund Auditing', url: '/services/refund-auditing' },
-      { label: 'Contract Analysis', url: '/services/contract-analysis' },
+      { label: 'Contract Negotiation', url: '/services/contract-negotiation' },
+      { label: 'Invoice Auditing', url: '/services/invoice-auditing' },
     ],
   },
 
@@ -336,9 +334,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       '"We\'d been paying carrier rates for declared value on every shipment for years. TruParcel showed us an alternative we didn\'t know existed — and then rebuilt our contract on top of it. The combination was more impactful than we expected."',
 
     relatedLinks: [
-      { label: 'Contract Analysis', url: '/services/contract-analysis' },
-      { label: 'Rate Negotiation', url: '/services/rate-negotiation' },
-      { label: 'Shipping Strategy', url: '/services/shipping-strategy' },
+      { label: 'Contract Negotiation', url: '/services/contract-negotiation' },
     ],
   },
 
@@ -399,8 +395,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       '"We were walking into a major e-commerce launch without knowing what it was going to cost us to ship. TruParcel gave us a contract that worked for both sides of our business — and a number we could actually plan around."',
 
     relatedLinks: [
-      { label: 'Contract Analysis', url: '/services/contract-analysis' },
-      { label: 'Rate Negotiation', url: '/services/rate-negotiation' },
+      { label: 'Contract Negotiation', url: '/services/contract-negotiation' },
     ],
   },
 
@@ -462,8 +457,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       '"We thought we\'d already gotten what we could out of our UPS contract. TruParcel showed us what we\'d left on the table — and then went and got it."',
 
     relatedLinks: [
-      { label: 'Rate Negotiation', url: '/services/rate-negotiation' },
-      { label: 'Refund Auditing', url: '/services/refund-auditing' },
+      { label: 'Contract Negotiation', url: '/services/contract-negotiation' },
+      { label: 'Invoice Auditing', url: '/services/invoice-auditing' },
       { label: 'Carrier Guides', url: '/resources/carrier-guides' },
     ],
   },
@@ -543,9 +538,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       '"We knew our FedEx costs were high — we just assumed it was the nature of what we ship. TruParcel found $375,000 in the first year alone, across three different areas we hadn\'t fully addressed."',
 
     relatedLinks: [
-      { label: 'Rate Negotiation', url: '/services/rate-negotiation' },
-      { label: 'Refund Auditing', url: '/services/refund-auditing' },
-      { label: 'Shipping Strategy', url: '/services/shipping-strategy' },
+      { label: 'Contract Negotiation', url: '/services/contract-negotiation' },
+      { label: 'Invoice Auditing', url: '/services/invoice-auditing' },
       { label: 'Carrier Guides', url: '/resources/carrier-guides' },
     ],
   },

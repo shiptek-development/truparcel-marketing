@@ -4,10 +4,10 @@ import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const SERVICES = [
-  { label: 'Refund auditing', href: '/services/refund-auditing', icon: 'ri-refund-2-line' },
-  { label: 'Contract analysis', href: '/services/contract-analysis', icon: 'ri-file-list-3-line' },
-  { label: 'Shipping strategy', href: '/services/shipping-strategy', icon: 'ri-route-line' },
-  { label: 'Rate negotiation', href: '/services/rate-negotiation', icon: 'ri-price-tag-3-line' },
+  { label: 'Refund auditing', href: '/services/invoice-auditing', icon: 'ri-refund-2-line' },
+  { label: 'Contract analysis', href: '/services/contract-negotiation', icon: 'ri-file-list-3-line' },
+  { label: 'Shipping strategy', href: '/services/contract-negotiation', icon: 'ri-route-line' },
+  { label: 'Rate negotiation', href: '/services/contract-negotiation', icon: 'ri-price-tag-3-line' },
 ];
 
 function FadeIn({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
@@ -54,28 +54,28 @@ export default function HowWeUseItSection() {
                 is the prerequisite for every service TruParcel provides. TruParcel
                 applies that deep carrier expertise across{' '}
                 <Link
-                  to="/services/refund-auditing"
+                  to="/services/invoice-auditing"
                   className="text-gray-700 underline underline-offset-2 decoration-gray-300 hover:text-[#0F9ED9] hover:decoration-[#0F9ED9] transition-colors duration-150"
                 >
                   refund auditing
                 </Link>
                 ,{' '}
                 <Link
-                  to="/services/contract-analysis"
+                  to="/services/contract-negotiation"
                   className="text-gray-700 underline underline-offset-2 decoration-gray-300 hover:text-[#0F9ED9] hover:decoration-[#0F9ED9] transition-colors duration-150"
                 >
                   contract analysis
                 </Link>
                 ,{' '}
                 <Link
-                  to="/services/shipping-strategy"
+                  to="/services/contract-negotiation"
                   className="text-gray-700 underline underline-offset-2 decoration-gray-300 hover:text-[#0F9ED9] hover:decoration-[#0F9ED9] transition-colors duration-150"
                 >
                   shipping strategy
                 </Link>
                 , and{' '}
                 <Link
-                  to="/services/rate-negotiation"
+                  to="/services/contract-negotiation"
                   className="text-gray-700 underline underline-offset-2 decoration-gray-300 hover:text-[#0F9ED9] hover:decoration-[#0F9ED9] transition-colors duration-150"
                 >
                   rate negotiation

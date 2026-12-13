@@ -16,7 +16,7 @@ import CtaSection from './components/CtaSection';
 export default function RateNegotiationPage() {
   return (
     <div className="overflow-x-hidden">
-      <title>Parcel Rate Negotiation — Lower Shipping Costs | TruParcel</title>
+      <title>Parcel Contract Negotiation — Better Rates | TruParcel</title>
       <meta
         name="description"
         content="Carriers negotiate daily; most shippers don't. TruParcel equips you with market benchmarks and a clear plan, so you can save 20–30% on average. No upfront cost."

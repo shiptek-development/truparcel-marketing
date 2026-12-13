@@ -199,7 +199,7 @@ export default function RefundsSection() {
           headline="Priority Mail Express refunds expire in 30 days — and most companies never file them."
           subtext="TruParcel audits USPS shipments alongside UPS and FedEx, catching PMX late deliveries and billing errors before the dispute window closes."
           buttonLabel="See how our refund auditing works"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

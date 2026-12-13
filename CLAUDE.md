@@ -146,10 +146,8 @@ Never commit .env files. Use .env.example to document required variables.
 | /about | About page — team, founding story, locations |
 | /careers | Careers page — "Small but mighty" team and hiring status |
 | /contact | Contact page — form and scheduling |
-| /services/refund-auditing | Refund auditing service page |
-| /services/contract-analysis | Contract analysis service page |
-| /services/rate-negotiation | Rate negotiation service page |
-| /services/shipping-strategy | Shipping strategy service page |
+| /services/contract-negotiation | Contract negotiation service page |
+| /services/invoice-auditing | Invoice auditing service page |
 | /resources/carrier-guides | Carrier guides index |
 | /resources/carrier-guides/fedex | FedEx carrier guide |
 | /resources/carrier-guides/ups | UPS carrier guide |
@@ -161,7 +159,8 @@ Never commit .env files. Use .env.example to document required variables.
 | /resources/gri-report | GRI report and historical data |
 | /privacy | Privacy policy |
 
-`/savings-calculator` and `/blog` redirect (302) — see `public/_redirects`.
+`/savings-calculator` and `/blog` redirect (302); the four old ShipRx service URLs (`refund-auditing`,
+`contract-analysis`, `rate-negotiation`, `shipping-strategy`) 301 to the two above — see `public/_redirects`.
 
 ### Paid landing pages (`/lp/*`)
 
@@ -196,24 +195,19 @@ The homepage is a single long page. Navigation anchor links jump to these sectio
 
 ```
 Logo
-├── Services (dropdown)
-│   ├── Refund Auditing → /services/refund-auditing
-│   ├── Contract Analysis → /services/contract-analysis
-│   ├── Shipping Strategy → /services/shipping-strategy
-│   └── Rate Negotiation → /services/rate-negotiation
-├── How It Works (dropdown — homepage anchors)
-│   ├── Our Process → /#process
-│   ├── Why TruParcel → /#why-us
-│   └── Client Results → /#testimonials
-├── Resources (dropdown)
-│   ├── Case Studies → /resources/case-studies
-│   └── GRI Report → /resources/gri-report   (Carrier Guides commented out in NavBar.tsx)
+├── Contract Negotiation → /services/contract-negotiation
+├── Invoice Auditing → /services/invoice-auditing
+├── How It Works → /#process   (homepage anchor)
+├── Results → /resources/case-studies
 ├── About → /about
 ├── Contact → /contact
-└── [See My Savings] CTA → /contact
+└── [Get Your Shipping Savings Review] CTA → /contact
+
+Flat, per the brand guide. Desktop links show from `lg`; below that the hamburger menu.
+GRI report and carrier guides are no longer in the nav (pages still exist, linked from the footer/content).
 ```
 
-**Important:** "How It Works" items are homepage anchor links. When clicked from any page other than the homepage, navigate to / first then scroll to the anchor. On mobile, visually distinguish anchor links from page links in the hamburger menu.
+**Important:** "How It Works" is a homepage anchor link. When clicked from any page other than the homepage, navigate to / first then scroll to the anchor. On mobile, visually distinguish anchor links from page links in the hamburger menu.
 
 ---
 
@@ -234,13 +228,12 @@ CTA text must be **exactly consistent** — GTM triggers match on exact text, so
 
 | CTA | Canonical text |
 |-----|---------------|
-| Calendly / strategy call button | `Schedule a consultation` (lowercase "c") |
-| Nav bar + footer | `See My Savings` |
-| Contact form heading | `See your savings` |
-| Contact form submit | `See my savings` |
+| Primary CTA (nav, footer, hero, contact submit) | `Get Your Shipping Savings Review` |
+| Contact form heading | `Get your shipping savings review` |
+| Calendly / strategy call button (secondary) | `Schedule a consultation` (lowercase "c") |
 | Page-level contextual CTA | Varies — sentence case |
 
-Before adding a CTA, check this table. Never re-introduce "Free Analysis" / "Schedule a call" wording in the spots above.
+Before adding a CTA, check this table. Never re-introduce "See My Savings", "Free Analysis" or "Schedule a call" wording in the spots above.
 
 ---
 

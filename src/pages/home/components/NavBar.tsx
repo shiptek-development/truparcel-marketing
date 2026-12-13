@@ -20,33 +20,19 @@ type NavLink = {
   kind: 'link';
   label: string;
   href: string;
+  /** Homepage section (e.g. `#process`) — scrolls there, navigating home first if needed. */
+  isAnchor?: boolean;
 };
 
 type NavItem = NavDropdown | NavLink;
 
-const SERVICES_ITEMS: SubItem[] = [
-  { label: 'Refund Auditing', href: '/services/refund-auditing', icon: 'ri-refund-2-line' },
-  { label: 'Contract Analysis', href: '/services/contract-analysis', icon: 'ri-file-list-3-line' },
-  { label: 'Shipping Strategy', href: '/services/shipping-strategy', icon: 'ri-route-line' },
-  { label: 'Rate Negotiation', href: '/services/rate-negotiation', icon: 'ri-price-tag-3-line' },
-];
-
-const HOW_IT_WORKS_ITEMS: SubItem[] = [
-  { label: 'Our Process', href: '#process', icon: 'ri-list-ordered', isAnchor: true },
-  { label: 'Why TruParcel', href: '#why-us', icon: 'ri-trophy-line', isAnchor: true },
-  { label: 'Client Results', href: '#testimonials', icon: 'ri-double-quotes-l', isAnchor: true },
-];
-
-const RESOURCES_ITEMS: SubItem[] = [
-  // { label: 'Carrier Guides', href: '/resources/carrier-guides', icon: 'ri-book-open-line' },
-  { label: 'Case Studies', href: '/resources/case-studies', icon: 'ri-file-chart-line' },
-  { label: 'GRI Report', href: '/resources/gri-report', icon: 'ri-bar-chart-line' },
-];
-
+// Flat nav per the TruParcel brand guide: Home (logo), Contract Negotiation,
+// Invoice Auditing, How It Works, Results, About, Contact + one primary CTA.
 const NAV_ITEMS: NavItem[] = [
-  { kind: 'dropdown', label: 'Services', items: SERVICES_ITEMS },
-  { kind: 'dropdown', label: 'How It Works', items: HOW_IT_WORKS_ITEMS },
-  { kind: 'dropdown', label: 'Resources', items: RESOURCES_ITEMS },
+  { kind: 'link', label: 'Contract Negotiation', href: '/services/contract-negotiation' },
+  { kind: 'link', label: 'Invoice Auditing', href: '/services/invoice-auditing' },
+  { kind: 'link', label: 'How It Works', href: '#process', isAnchor: true },
+  { kind: 'link', label: 'Results', href: '/resources/case-studies' },
   { kind: 'link', label: 'About', href: '/about' },
   { kind: 'link', label: 'Contact', href: '/contact' },
 ];
@@ -153,7 +139,7 @@ export default function NavBar() {
     }
   };
 
-  // "See My Savings" normally navigates to /contact. If the visitor is already
+  // The primary CTA normally navigates to /contact. If the visitor is already
   // on /contact, that's a same-route Link click that React Router treats as a
   // no-op (no scroll, no re-render) — Clarity was flagging this as a dead
   // click. Scroll to the form instead so the click always does something.
@@ -195,7 +181,7 @@ export default function NavBar() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-7">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7">
           {NAV_ITEMS.map((item) => {
             if (item.kind === 'dropdown') {
               const isOpen = openDropdown === item.label;
@@ -221,6 +207,18 @@ export default function NavBar() {
                 </div>
               );
             }
+            if (item.isAnchor) {
+              return (
+                <a
+                  key={item.label}
+                  href={`/${item.href}`}
+                  onClick={(e) => { e.preventDefault(); handleAnchorClick(item.href); }}
+                  className={`text-sm font-medium tracking-wide cursor-pointer transition-colors duration-200 whitespace-nowrap ${textBase}`}
+                >
+                  {item.label}
+                </a>
+              );
+            }
             return (
               <Link
                 key={item.label}
@@ -236,13 +234,13 @@ export default function NavBar() {
             onClick={handleFreeAnalysisClick}
             className="ml-1 px-5 py-2 text-sm font-semibold rounded-md bg-[#0F9ED9] text-white hover:bg-[#0B85B8] transition-colors duration-200 cursor-pointer whitespace-nowrap"
           >
-            See My Savings
+            Get Your Shipping Savings Review
           </Link>
         </div>
 
         {/* Mobile hamburger */}
         <button
-          className={`md:hidden flex flex-col gap-1.5 cursor-pointer p-1 ${isScrolledStyle ? 'text-gray-800' : 'text-white'}`}
+          className={`lg:hidden flex flex-col gap-1.5 cursor-pointer p-1 ${isScrolledStyle ? 'text-gray-800' : 'text-white'}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -254,7 +252,7 @@ export default function NavBar() {
 
       {/* Mobile menu */}
       <div
-        className={`md:hidden bg-white border-b border-gray-100 overflow-y-auto transition-all duration-300 ${
+        className={`lg:hidden bg-white border-b border-gray-100 overflow-y-auto transition-all duration-300 ${
           menuOpen ? 'max-h-screen' : 'max-h-0'
         }`}
       >
@@ -322,6 +320,18 @@ export default function NavBar() {
                 </div>
               );
             }
+            if (item.isAnchor) {
+              return (
+                <a
+                  key={item.label}
+                  href={`/${item.href}`}
+                  onClick={(e) => { e.preventDefault(); handleAnchorClick(item.href); }}
+                  className="py-3 text-sm font-semibold text-gray-800 hover:text-gray-900 cursor-pointer whitespace-nowrap border-b border-gray-50 last:border-0"
+                >
+                  {item.label}
+                </a>
+              );
+            }
             return (
               <Link
                 key={item.label}
@@ -341,7 +351,7 @@ export default function NavBar() {
               onClick={handleFreeAnalysisClick}
               className="block w-full text-center py-3.5 text-sm font-semibold rounded-md bg-[#0F9ED9] text-white hover:bg-[#0B85B8] transition-colors duration-200 cursor-pointer whitespace-nowrap"
             >
-              See My Savings
+              Get Your Shipping Savings Review
             </Link>
           </div>
         </div>

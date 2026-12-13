@@ -44,14 +44,14 @@ const FAQS = [
         more expensive at higher rates; and prepare for the next contract negotiation using the GRI
         as leverage for restructuring. See{' '}
         <Link
-          to="/services/contract-analysis"
+          to="/services/contract-negotiation"
           className="text-[#0F9ED9] hover:text-[#0B85B8] underline underline-offset-2 transition-colors duration-150"
         >
           contract analysis
         </Link>{' '}
         and{' '}
         <Link
-          to="/services/rate-negotiation"
+          to="/services/contract-negotiation"
           className="text-[#0F9ED9] hover:text-[#0B85B8] underline underline-offset-2 transition-colors duration-150"
         >
           rate negotiation

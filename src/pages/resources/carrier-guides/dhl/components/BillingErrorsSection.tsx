@@ -190,7 +190,7 @@ export default function BillingErrorsSection() {
           headline="International billing complexity — DIM discrepancies, remote area misclassification, duty errors — adds up fast at scale."
           subtext="TruParcel audits DHL invoices as part of comprehensive carrier billing review, catching errors before the 30-day dispute window closes."
           buttonLabel="See how our audit process works"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

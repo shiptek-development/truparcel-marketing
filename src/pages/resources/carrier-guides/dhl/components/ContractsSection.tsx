@@ -199,7 +199,7 @@ export default function ContractsSection() {
           headline="DHL fuel surcharge provisions and GRI interaction terms often matter more than the headline discount percentage."
           subtext="TruParcel brings current DHL benchmarks and competitive intelligence from FedEx International and UPS to every international carrier negotiation."
           buttonLabel="Talk to us about contract analysis"
-          buttonHref="/services/contract-analysis"
+          buttonHref="/services/contract-negotiation"
         />
       </div>
     </section>

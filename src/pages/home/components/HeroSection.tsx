@@ -47,19 +47,19 @@ export default function HeroSection() {
           className="text-3xl sm:text-5xl lg:text-7xl font-bold text-white max-w-5xl leading-tight tracking-tight"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          Your Parcel Spend Is More Negotiable
+          Stop Overpaying
           <br className="hidden sm:block" />
-          <span className="text-[#0F9ED9]">Than You Think.</span>
+          <span className="text-[#0F9ED9]"> for Shipping.</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}
-          className="mt-6 text-base lg:text-xl text-white/65 max-w-2xl leading-relaxed"
+          className="mt-6 text-lg lg:text-xl text-white/80 max-w-2xl leading-relaxed"
         >
-          Parcel logistics is complex. The savings hidden within it can be too. TruParcel partners with you to surface them — through contract audits, refund recovery, and a strategy built around how you actually ship.
-          <strong className="text-white/90 font-semibold"> 20–30% average annual savings.</strong>
+          We negotiate better parcel contracts and audit shipping invoices to uncover savings and recover money.
+          <strong className="text-white font-semibold"> 20–30% average annual savings.</strong>
         </motion.p>
 
         <motion.div
@@ -71,14 +71,14 @@ export default function HeroSection() {
           <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); handleScroll('#contact'); }}
-            className="px-8 py-3.5 rounded-md bg-[#0F9ED9] text-white font-semibold text-sm tracking-wide hover:bg-[#0B85B8] transition-all duration-200 cursor-pointer whitespace-nowrap"
+            className="px-8 py-3.5 rounded-md bg-[#0F9ED9] text-white font-semibold text-base tracking-wide hover:bg-[#0B85B8] transition-all duration-200 cursor-pointer whitespace-nowrap"
           >
-            Find my savings
+            Get Your Shipping Savings Review
           </a>
           <a
-            href="#services"
-            onClick={(e) => { e.preventDefault(); handleScroll('#services'); }}
-            className="px-8 py-3.5 rounded-md border border-white/30 text-white font-semibold text-sm tracking-wide hover:bg-white/10 transition-all duration-200 cursor-pointer whitespace-nowrap"
+            href="#process"
+            onClick={(e) => { e.preventDefault(); handleScroll('#process'); }}
+            className="px-8 py-3.5 rounded-md border border-white/30 text-white font-semibold text-base tracking-wide hover:bg-white/10 transition-all duration-200 cursor-pointer whitespace-nowrap"
           >
             See how it works
           </a>

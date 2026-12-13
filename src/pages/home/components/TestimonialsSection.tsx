@@ -52,16 +52,16 @@ export default function TestimonialsSection() {
           className="text-center"
         >
           <span className="text-xs font-semibold tracking-widest uppercase text-[#0F9ED9]">
-            Client Stories
+            Client Results
           </span>
           <h2
             className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            Every parcel spend has a story.<br className="hidden sm:block" />Here are a few of ours.
+            Results From Our Clients
           </h2>
-          <p className="mt-5 text-base text-white/50 max-w-xl mx-auto leading-relaxed">
-            No two businesses ship the same way — and no two engagements look identical. What they have in common is what was found when someone finally looked at the whole picture.
+          <p className="mt-5 text-base text-white/70 max-w-xl mx-auto leading-relaxed">
+            In their own words.
           </p>
         </motion.div>
 

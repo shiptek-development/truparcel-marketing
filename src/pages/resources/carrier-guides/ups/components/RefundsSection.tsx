@@ -161,7 +161,7 @@ export default function RefundsSection() {
           headline="Filing UPS claims manually at scale is not a sustainable process."
           subtext="TruParcel's automated system identifies every refund-eligible error on your UPS invoices and files every claim — without your team managing the process."
           buttonLabel="Let us handle your UPS claims automatically"
-          buttonHref="/services/refund-auditing"
+          buttonHref="/services/invoice-auditing"
         />
       </div>
     </section>

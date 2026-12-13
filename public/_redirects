@@ -3,3 +3,12 @@
 /savings-calculator   /contact   302
 /blog                 /          302
 /blog/*               /          302
+# 2026-12: four services folded into the two the brand guide names.
+/services/rate-negotiation      /services/contract-negotiation   301
+/services/rate-negotiation/     /services/contract-negotiation   301
+/services/contract-analysis     /services/contract-negotiation   301
+/services/contract-analysis/    /services/contract-negotiation   301
+/services/shipping-strategy     /services/contract-negotiation   301
+/services/shipping-strategy/    /services/contract-negotiation   301
+/services/refund-auditing       /services/invoice-auditing       301
+/services/refund-auditing/      /services/invoice-auditing       301
