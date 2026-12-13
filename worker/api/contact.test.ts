@@ -178,6 +178,21 @@ describe('handleContact — Postmark request shape', () => {
     expect(calls[0].body.ReplyTo).toBeUndefined();
   });
 
+  it('emails only TEST_LEAD_RECIPIENT when the company is "Internal Test"', async () => {
+    const { calls } = stubFetch();
+    await handleContact(
+      postJson({ ...VALID_BODY, company: '  internal   TEST ' }),
+      makeEnv({ TEST_LEAD_RECIPIENT: 'josue@shiprx.com' }),
+    );
+    expect(calls[0].body).toMatchObject({ To: 'josue@shiprx.com' });
+  });
+
+  it('emails the whole team for any other company', async () => {
+    const { calls } = stubFetch();
+    await handleContact(postJson({ ...VALID_BODY, company: 'Internal Testing Co' }), makeEnv({ TEST_LEAD_RECIPIENT: 'josue@shiprx.com' }));
+    expect(calls[0].body).toMatchObject({ To: 'a@shiprx.com,b@shiprx.com' });
+  });
+
   it('never emails James, even if he is in POSTMARK_INTERNAL_EMAILS', async () => {
     const { calls } = stubFetch();
     await handleContact(

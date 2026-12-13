@@ -19,6 +19,8 @@ export interface Env {
   POSTMARK_INTERNAL_EMAILS: string;
   /** Site label passed to email templates (and PigeonAI) to tell brands apart. */
   SITE_BRAND?: string;
+  /** Sole recipient for submissions whose company is "Internal Test" (see contact.ts). */
+  TEST_LEAD_RECIPIENT?: string;
   /** PigeonAI API origin for website intake (404s, contact forms). Defaults to https://api.pigeonai.net. */
   PIGEONAI_API_BASE?: string;
   /**

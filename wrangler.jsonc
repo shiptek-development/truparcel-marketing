@@ -45,6 +45,8 @@
     // also drops EXCLUDED_RECIPIENTS from this list, so it can't be added back by accident.
     // Do NOT also create a POSTMARK_INTERNAL_EMAILS secret: a secret and a var can't share a name.
     "POSTMARK_INTERNAL_EMAILS": "mike@shiprx.com,todd@shiprx.com,jtello@shiprx.com",
+    // Submissions with company "Internal Test" email only this address (less test spam for the team).
+    "TEST_LEAD_RECIPIENT": "jtello@shiprx.com",
     // Tells the ShipRx team which site a lead came from (Postmark template var).
     "SITE_BRAND": "TruParcel"
   }
